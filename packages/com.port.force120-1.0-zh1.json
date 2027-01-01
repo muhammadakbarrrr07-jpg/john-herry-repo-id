@@ -1,0 +1,31 @@
+{
+ "id": "com.port.force120",
+ "name": "Ép 120Hz\nForce120 · 强制120Hz",
+ "version": "1.0-zh1",
+ "author": "port · 007over汉化",
+ "description": "Penulis: port · 007over汉化 — Menaikkan permintaan laju bingkai yang dibatasi ke ProMotion 120Hz. (keluarga 120Hz yang sama — pilih 1 dari 7)",
+ "section": "Sistem",
+ "only": "bar",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Aktifkan",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "hz",
+   "title": "Target Hz",
+   "kind": "slider",
+   "default": 120,
+   "min": 60,
+   "max": 120,
+   "step": 10
+  },
+  {
+   "kind": "note",
+   "title": "Paksa permintaan laju bingkai CADisplayLink ke nilai target. Berguna untuk adegan dengan permintaan <120 (menggulir, animasi sebagian); tidak dapat melampaui batas atas sebenarnya dari layar dan tidak dapat memperbaiki kelambatan yang tidak disebabkan oleh batas atas laju bingkai."
+  }
+ ],
+ "script": "// Force120 — raise capped frame-rate requests toward ProMotion.\n// Uses the PUBLIC CADisplayLink frame-rate APIs (no private selector guessing):\n//   -[CADisplayLink setPreferredFrameRateRange:]  (CAFrameRateRange = {min,max,preferred})\n//   -[CADisplayLink setPreferredFramesPerSecond:]  (legacy int)\n// We intercept both and clamp the request UP to the target. The system still caps at the\n// panel's real max, so this only unlocks headroom; it never overdrives the display.\n\nlet active = true;\nfunction on() { return active && !!pref(\"enabled\"); }\nfunction hz() { const v = Number(pref(\"hz\")); return v >= 60 && v <= 120 ? v : 120; }\n\n// CAFrameRateRange arrives as [minimum, maximum, preferred].\nhook(\"CADisplayLink\", \"setPreferredFrameRateRange:\", (self, orig, range) => {\n  if (!on()) return orig(range);\n  const h = hz();\n  orig([h, h, h]);\n});\n\nhook(\"CADisplayLink\", \"setPreferredFramesPerSecond:\", (self, orig, fps) => {\n  orig(on() ? hz() : fps);\n});\n\nonSwitch(state => { active = state; });\nlog(\"Force120 armed\");\n"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "com.mingzi.jinsb.nosplash.xlife",
+ "name": "Bỏ quảng cáo\nXlife · 开屏去广告",
+ "version": "1.0",
+ "author": "mingzi88066",
+ "description": "Penulis: mingzi88066 — Otomatis mengetuk \"Lewati\" saat halaman iklan peluncuran Xlife muncul (dipisah dari NoSplashAd). (aplikasi: com.BlackBee.Xlife)",
+ "section": "Aplikasi",
+ "app": "com.BlackBee.Xlife",
+ "prefs": [],
+ "script": "// Xlife (com.BlackBee.Xlife) 去开屏广告，移植自 NoSplashAd。\n// Xlife 的启动流程依赖广告页被正常显示，所以不拦截展示，而是在广告页出现后自动触发“跳过”。\nhook(\"PagesPublicitairesViewController\", \"viewDidAppear:\", (self, orig, animated) => {\n  orig(animated);\n  after(0.25, () => {\n    try {\n      if (self.respondsToSelector_(\"skipBtnttonClicked\")) self.skipBtnttonClicked();\n    } catch (e) { log(\"Xlife skip: \" + e); }\n  });\n});\n"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "com.lxr.pulseclock",
+ "name": "Thanh trạng thái thở\nPulse Clock · 呼吸状态栏",
+ "version": "1.0-zh1",
+ "author": "lxreeeeeeeeenz · 007over汉化",
+ "description": "Penulis: lxreeeeeeeeenz · 007over汉化 — Membuat transparansi teks status bar bernapas dan berdenyut. (Pilih 1 dari 7 opsi serupa \"Jam dan Tanggal Status Bar\". Jangan aktifkan bersamaan.)",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "key": "floor",
+   "title": "Opasitas minimum (%)",
+   "kind": "slider",
+   "default": 20,
+   "min": 0,
+   "max": 80
+  },
+  {
+   "key": "speed",
+   "title": "Kecepatan denyut",
+   "kind": "slider",
+   "default": 5,
+   "min": 1,
+   "max": 20
+  }
+ ],
+ "script": "var phase = 0;\n\nevery(0.03, function() {\n    var floor = pref(\"floor\") / 100.0;\n    var speed = pref(\"speed\") / 100.0;\n    phase += speed;\n    var wave = (Math.sin(phase) + 1) / 2;\n    var alpha = floor + wave * (1 - floor);\n\n    var labels = views(\"_UIStatusBarStringView\");\n    for (var i = 0; i < labels.length; i++) labels[i].setAlpha_(alpha);\n});\n\nonSwitch(function(on) {\n    if (!on) {\n        var labels = views(\"_UIStatusBarStringView\");\n        for (var i = 0; i < labels.length; i++) labels[i].setAlpha_(1.0);\n    }\n});"
+}

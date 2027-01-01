@@ -1,0 +1,10 @@
+{
+ "id": "com.shef.nobolt",
+ "name": "Ẩn tia sét sạc\nNoBolt · 隐藏充电闪电",
+ "version": "1.0-zh1",
+ "author": "Shef · 007over汉化",
+ "description": "Penulis: Shef · 007over汉化 — Sembunyikan simbol petir di dalam ikon baterai saat mengisi daya.",
+ "section": "Status Bar",
+ "prefs": [],
+ "script": "// NoBolt — hides the charging lightning bolt inside the battery icon.\n// The battery view asks _shouldShowBolt before it draws the bolt: answer \"no\".\n\nfor (const name of [\"_UIBatteryView\", \"_UIStaticBatteryView\"]) {\n  if (!cls(name)) continue;\n  hook(name, \"_shouldShowBolt\", (self, orig) => 0);\n  log(\"NoBolt: hooked \" + name);\n}\nlog(\"NoBolt: ready\");\n"
+}

@@ -1,0 +1,93 @@
+{
+ "id": "com.port.atriadock",
+ "name": "Cài đặt Dock Atria\nAtria Dock · 程序坞设置",
+ "version": "1.2-zh1",
+ "author": "port · 007over汉化",
+ "description": "Penulis: port · 007over汉化 — Mengatur jumlah kolom, ukuran ikon, jarak, dan margin untuk Atria Dock, menggantikan editor yang bermasalah. (keluarga peningkatan Dock yang sama — pilih 1 dari 14)",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Dock untuk Atria",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "columns",
+   "title": "Jumlah kolom tetap",
+   "kind": "slider",
+   "default": 5,
+   "min": 4,
+   "max": 6,
+   "step": 1
+  },
+  {
+   "key": "iconScale",
+   "title": "Ukuran ikon",
+   "kind": "slider",
+   "default": 1.0,
+   "min": 0.5,
+   "max": 1.5,
+   "step": 0.05
+  },
+  {
+   "key": "spacingX",
+   "title": "Jarak horizontal (hanya iOS 13 - iOS 27 silakan gunakan padding)",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "spacingY",
+   "title": "Jarak vertikal (hanya iOS 13)",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "insetTop",
+   "title": "Padding atas",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "insetBottom",
+   "title": "Padding bawah",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "insetLeft",
+   "title": "Padding kiri (ikon meregang di iOS 27)",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "insetRight",
+   "title": "Padding kanan (jarak ikon di iOS 27)",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "Editor Atria yang mudah bermasalah tidak diperlukan untuk mengatur Dock-nya. columns=5 + Kapasitas Dock dapat menampilkan ikon ke-5; saat ikon meregang di iOS 27, gunakan padding kiri dan kanan (nilai negatif = lebih lebar), jangan gunakan jarak horizontal (Atria mengabaikan jarak di iOS 14+). Setelah mengaktifkan Terapkan, inject ulang dua kali dan biarkan Atria membaca ulang. Rentangnya +/- 60."
+  }
+ ],
+ "script": "// Atria Dock (no editor) - write Atria's dock settings straight into its store,\n// so the dock can be tuned from jinsb instead of Atria's editor (which segfaults on iOS 27).\n// Atria reads me.lau.AtriaPrefs once per inject, so values take effect on the NEXT inject.\n\nfunction num(k) { const v = Number(pref(k)); return isNaN(v) ? 0 : v; }\n\nfunction applyToAtria() {\n  if (!pref(\"enabled\")) return;\n  try {\n    const d = cls(\"NSUserDefaults\").alloc().initWithSuiteName_(\"me.lau.AtriaPrefs\");\n    if (!d) { log(\"AtriaDock: no prefs suite\"); return; }\n    d.setObject_forKey_(num(\"columns\"),     \"dock_columns\");\n    d.setObject_forKey_(num(\"iconScale\"),   \"dock_iconScale\");\n    d.setObject_forKey_(num(\"spacingX\"),    \"dock_spacing_x\");\n    d.setObject_forKey_(num(\"spacingY\"),    \"dock_spacing_y\");\n    d.setObject_forKey_(num(\"insetTop\"),    \"dock_inset_top\");\n    d.setObject_forKey_(num(\"insetBottom\"), \"dock_inset_bottom\");\n    d.setObject_forKey_(num(\"insetLeft\"),   \"dock_inset_left\");\n    d.setObject_forKey_(num(\"insetRight\"),  \"dock_inset_right\");\n    try { d.synchronize(); } catch (e) {}\n    log(\"AtriaDock: wrote dock settings (cols=\" + num(\"columns\") + \", scale=\" + num(\"iconScale\") + \") - re-inject to apply\");\n  } catch (e) {\n    log(\"AtriaDock error: \" + e);\n  }\n}\n\napplyToAtria();\nonPrefs(applyToAtria);\n"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "com.yan.hello",
+ "name": "Tweak mẫu (Hello)\nSample Tweak · 示例插件",
+ "version": "1.0.1-zh1",
+ "author": "Yan · 007over汉化",
+ "description": "Penulis: Yan · 007over汉化 — Tweak contoh: mencatat satu baris saat dimuat. Hapus atau edit untuk digunakan sebagai templat tweak Anda sendiri.",
+ "section": "Sistem",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "aktifkan",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "message",
+   "title": "pesan log",
+   "kind": "text",
+   "default": "来自 Yan 源的问候！"
+  }
+ ],
+ "script": "// Hello - jinsb 示例插件\n// tweak.js 里可用的全局函数：cls / views / hook / pref / onPrefs / onSwitch / every / after / whenGone / log / device\nfunction hello() {\n  if (!pref(\"enabled\")) return;\n  log(pref(\"message\") || \"Hello from Yan's source!\");\n}\nhello();\nonPrefs(hello);\nonSwitch(state => { if (state) hello(); });\n"
+}

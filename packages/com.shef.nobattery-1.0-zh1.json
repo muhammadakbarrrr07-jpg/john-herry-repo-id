@@ -1,0 +1,10 @@
+{
+ "id": "com.shef.nobattery",
+ "name": "Ẩn icon pin\nNoBattery · 隐藏电池图标",
+ "version": "1.0-zh1",
+ "author": "Shef · 007over汉化",
+ "description": "Penulis: Shef · 007over汉化 — Sembunyikan ikon baterai di status bar, tetapi pertahankan persentasenya. (\"Sembunyikan Elemen Status Bar\" dalam kategori yang sama: pilih 1 dari 8; jangan aktifkan bersamaan)",
+ "section": "Status Bar",
+ "prefs": [],
+ "script": "// NoBattery — hides the battery icon in the status bar.\n// SpringBoard styles the battery view with applyStyleAttributes: (and the static variant on some\n// screens). After the style is applied the view is made invisible.\n\nconst names = [\"STUIStatusBarBatteryView\", \"STUIStatusBarStaticBatteryView\"];\n\nfor (const name of names) {\n  if (!cls(name)) { log(\"NoBattery: no class \" + name); continue; }\n  hook(name, \"applyStyleAttributes:\", (self, orig, attrs) => {\n    orig(attrs);\n    self.setAlpha_(0);\n  });\n  log(\"NoBattery: hooked \" + name);\n}\n\nfunction hide() {\n  for (const name of names) {\n    for (const v of views(name)) {\n      try { if (v.alpha() !== 0) v.setAlpha_(0); } catch (e) {}\n    }\n  }\n}\nhide();\nevery(3, hide);\nlog(\"NoBattery: ready\");\n"
+}
