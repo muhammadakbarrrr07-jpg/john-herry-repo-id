@@ -1,0 +1,27 @@
+{
+ "id": "com.jbjfnb666.ersatz",
+ "name": "Thay chữ\nErsatz · 文字替换",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Mengganti teks pada label SpringBoard dan judul tombol menggunakan aturan “lama=>baru”.",
+ "section": "Sistem",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Penggantian teks",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "rules",
+   "title": "Aturan (lama=>baru, satu aturan per baris)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "kind": "note",
+   "title": "Port skrip Ersatz asli (Cypwn xyz.cypwn.ersatz)."
+  }
+ ],
+ "script": "\nfunction applyRules(s) {\n  if (typeof s !== \"string\" || !pref(\"enabled\")) return s;\n  const rules = String(pref(\"rules\") || \"\"); if (!rules.length) return s;\n  for (const line of rules.split(/\\r?\\n/)) {\n    const i = line.indexOf(\"=>\"); if (i < 0) continue;\n    const a = line.slice(0, i), b = line.slice(i + 2);\n    if (a.length && s.indexOf(a) >= 0) s = s.split(a).join(b);\n  }\n  return s;\n}\nhook(\"UILabel\", \"setText:\", (self, orig, text) => orig(applyRules(text)));\nhook(\"UIButton\", \"setTitle:forState:\", (self, orig, title, state) => orig(applyRules(title), state));\nlog(\"started\");\n"
+}

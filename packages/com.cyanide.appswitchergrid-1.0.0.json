@@ -1,0 +1,25 @@
+{
+ "id": "com.cyanide.appswitchergrid",
+ "name": "Lưới App Switcher\nApp Switcher Grid · 切换器网格",
+ "version": "1.0.0",
+ "author": "Cyanide (ported to jinsb)",
+ "description": "Penulis: Cyanide (ported to jinsb) — Mengubah App Switcher ke tata letak grid gaya iPad. Berlaku saat berikutnya Anda membuka App Switcher.",
+ "section": "Pengalih Aplikasi",
+ "prefs": [
+  {
+   "key": "style",
+   "title": "Gaya Switcher",
+   "kind": "choice",
+   "options": [
+    "Grid",
+    "Deck"
+   ],
+   "default": "Grid"
+  },
+  {
+   "kind": "note",
+   "title": "Buka App Switcher lagi setelah mengubah pengaturan ini."
+  }
+ ],
+ "script": "// App Switcher Grid - ported from Cyanide's appswitchergrid.m.\n// Overrides -[SBAppSwitcherSettings switcherStyle] to return 2 (grid) or 1 (deck).\n// When the tweak is switched off in jinsb, the hook passes through to orig().\n\nfunction selectedStyle() {\n  return String(pref(\"style\") || \"Grid\") === \"Deck\" ? 1 : 2;\n}\n\nconst ok = hook(\"SBAppSwitcherSettings\", \"switcherStyle\", (self, orig) => {\n  return selectedStyle();\n});\n\nif (ok) {\n  log(\"enabled (\" + (selectedStyle() === 2 ? \"Grid\" : \"Deck\") + \")\");\n} else {\n  log(\"SBAppSwitcherSettings.switcherStyle is not available on this build\");\n}\n\nonPrefs(() => {\n  log(\"style set to \" + (selectedStyle() === 2 ? \"Grid\" : \"Deck\"));\n});\n\nonSwitch(on => {\n  log(on ? \"enabled\" : \"disabled (stock style resumes on next switcher open)\");\n});\n"
+}

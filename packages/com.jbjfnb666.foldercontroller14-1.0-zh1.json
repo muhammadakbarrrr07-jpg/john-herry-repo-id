@@ -1,0 +1,36 @@
+{
+ "id": "com.jbjfnb666.foldercontroller14",
+ "name": "Giao diện thư mục\nFolderController14 · 文件夹定制",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Menyesuaikan radius sudut folder dan membuat latar folder transparan. (keluarga gaya folder yang sama — pilih 1 dari 10)",
+ "section": "Layar Utama",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Sudut membulat/latar folder",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "radius",
+   "title": "Radius sudut folder",
+   "kind": "slider",
+   "default": 30,
+   "min": 0,
+   "max": 60,
+   "step": 2
+  },
+  {
+   "key": "hideBackground",
+   "title": "Latar folder transparan",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "kind": "note",
+   "title": "Versi port skrip FolderController14 lite asli (Cypwn xyz.cypwn.foldercontroller14)."
+  }
+ ],
+ "script": "\nhook(\"SBFloatyFolderView\", \"cornerRadius\", (self, orig) => {\n  if (pref(\"enabled\")) { const r = Number(pref(\"radius\")); return (r >= 0 && r <= 60) ? r : 30; }\n  return orig();\n});\nhook(\"SBFolderBackgroundView\", \"didMoveToWindow\", (self, orig) => { orig(); if (pref(\"enabled\") && pref(\"hideBackground\")) self.call(\"setHidden:\", true); });\nhook(\"SBFolderBackgroundView\", \"setHidden:\", (self, orig, h) => orig((pref(\"enabled\") && pref(\"hideBackground\")) ? true : h));\nlog(\"started\");\n"
+}

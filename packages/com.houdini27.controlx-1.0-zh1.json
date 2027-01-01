@@ -1,0 +1,29 @@
+{
+ "id": "com.houdini27.controlx",
+ "name": "Chỉnh module CC\nControlX · 控制中心模块调节",
+ "version": "1.0-zh1",
+ "author": "Houdini27 · 007over汉化",
+ "description": "Penulis: Houdini27 · 007over汉化 — ⚠️ Eksperimental · Mengatur blur dan radius sudut modul Control Center. (Keluarga yang sama — pilih 1 dari 9)",
+ "section": "Pusat Kontrol",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "Blur modul",
+   "kind": "slider",
+   "default": 0.9,
+   "min": 0.2,
+   "max": 1,
+   "step": 0.05
+  },
+  {
+   "key": "radius",
+   "title": "Radius sudut modul",
+   "kind": "slider",
+   "default": 22,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  }
+ ],
+ "script": "// ControlX — guarded styling hooks; unsupported selectors are skipped.\nlet enabled=true;const saved=[];const targets=[\"CCUIRoundButton\",\"CCUIContentModule\",\"CCUIModuleCollectionView\"];\nfunction remember(v){for(const x of saved)if(x.view.isEqual_(v))return;let alpha=1,radius=0;try{alpha=Number(v.alpha());}catch(e){}try{radius=Number(v.layer().cornerRadius());}catch(e){}saved.push({view:v,alpha,radius});}\nfunction restore(){for(let i=saved.length-1;i>=0;i--){const x=saved[i];try{x.view.setAlpha_(x.alpha);x.view.layer().setCornerRadius_(x.radius);}catch(e){}}saved.length=0;}\nfunction apply(){if(!enabled)return;for(const n of targets){let list;try{list=views(n);}catch(e){continue;}if(!list)continue;for(let i=0;i<list.length;i++){const v=list[i];try{remember(v);const l=v.layer();v.setAlpha_(Math.max(.2,Math.min(1,Number(pref(\"opacity\"))||1)));l.setCornerRadius_(Math.max(0,Math.min(50,Number(pref(\"radius\"))||20)));l.setMasksToBounds_(true);}catch(e){}}}}\nfor(const n of targets){try{if(cls(n))hook(n,\"layoutSubviews\",(self,orig)=>{const out=orig();after(.03,apply);return out;});}catch(e){}}\ntry{apply();onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});}catch(e){}\n"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "com.jbjfnb666.speedster",
+ "name": "Tăng tốc hiệu ứng\nSpeedster · 动画加速",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Menyesuaikan faktor waktu Core Animation jendela SpringBoard: 1.0 = standar, 2.0 = dua kali lebih cepat. (keluarga kecepatan animasi yang sama — pilih 1 dari 5)",
+ "section": "Tampilan",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Animasi lebih cepat",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "speed",
+   "title": "Kecepatan animasi",
+   "kind": "slider",
+   "default": 1.5,
+   "min": 0.5,
+   "max": 3.0,
+   "step": 0.1
+  },
+  {
+   "kind": "note",
+   "title": "Port skrip Speedster asli (Cypwn xyz.cypwn.speedster)."
+  }
+ ],
+ "script": "\nfunction responds(o, s) { if (!o) return false; try { return !!o.call(\"respondsToSelector:\", s); } catch (e) { return false; } }\nlet last = -1;\nfunction apply() {\n  try {\n    let sp = 1;\n    if (pref(\"enabled\")) { sp = Number(pref(\"speed\")); if (!(sp >= 0.3)) sp = 1.5; if (sp > 4) sp = 4; }\n    const app = cls(\"UIApplication\").call(\"sharedApplication\"); if (!app) return;\n    const wins = app.call(\"windows\") || [];\n    for (const w of wins) { try { const l = w.call(\"layer\"); if (responds(l, \"setSpeed:\")) l.call(\"setSpeed:\", sp); } catch (e) { } }\n    if (sp !== last) { last = sp; log(\"window layer speed \" + sp); }\n  } catch (e) { }\n}\nevery(3, apply);\nonPrefs(apply);\napply();\nlog(\"started\");\n"
+}

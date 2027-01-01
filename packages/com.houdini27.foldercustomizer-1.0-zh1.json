@@ -1,0 +1,29 @@
+{
+ "id": "com.houdini27.foldercustomizer",
+ "name": "Giao diện thư mục\nFolderCustomizer · 文件夹外观调节",
+ "version": "1.0-zh1",
+ "author": "Houdini27 · 007over汉化",
+ "description": "Penulis: Houdini27 · 007over汉化 — ⚠️ Eksperimental · Menyesuaikan blur dan radius sudut folder layar utama. (keluarga yang sama — pilih 1 dari 10)",
+ "section": "Layar Utama",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "Blur folder",
+   "kind": "slider",
+   "default": 0.92,
+   "min": 0.25,
+   "max": 1,
+   "step": 0.05
+  },
+  {
+   "key": "radius",
+   "title": "Radius sudut folder",
+   "kind": "slider",
+   "default": 24,
+   "min": 0,
+   "max": 60,
+   "step": 1
+  }
+ ],
+ "script": "// FolderCustomizer - tune folder surfaces while keeping folder contents intact.\nlet on = true;\nlet saved = [];\nconst backgroundClasses = [\"SBFolderBackgroundView\", \"SBFolderView\", \"SBFolderIconListView\"];\n\nfunction remember(view) {\n  for (let i = 0; i < saved.length; i++) {\n    if (saved[i].view.isEqual_(view)) return;\n  }\n  let alpha = 1;\n  let radius = 0;\n  let masks = false;\n  try { alpha = Number(view.alpha()); } catch (e) {}\n  try { radius = Number(view.layer().cornerRadius()); } catch (e) {}\n  try { masks = !!view.layer().masksToBounds(); } catch (e) {}\n  saved.push({ view: view, alpha: alpha, radius: radius, masks: masks });\n}\n\nfunction restore() {\n  for (let i = saved.length - 1; i >= 0; i--) {\n    const item = saved[i];\n    try { item.view.setAlpha_(item.alpha); } catch (e) {}\n    try { item.view.layer().setCornerRadius_(item.radius); } catch (e) {}\n    try { item.view.layer().setMasksToBounds_(item.masks); } catch (e) {}\n  }\n  saved = [];\n}\n\nfunction apply() {\n  if (!on) return;\n  const alpha = Math.max(0.25, Math.min(1, Number(pref(\"opacity\")) || 0.92));\n  const radius = Math.max(0, Math.min(60, Number(pref(\"radius\")) || 24));\n  for (const name of backgroundClasses) {\n    let list;\n    try { list = views(name); } catch (e) { continue; }\n    if (!list) continue;\n    for (let i = 0; i < list.length; i++) {\n      try {\n        remember(list[i]);\n        list[i].setAlpha_(alpha);\n        list[i].layer().setCornerRadius_(radius);\n        list[i].layer().setMasksToBounds_(true);\n      } catch (e) {}\n    }\n  }\n}\n\nfor (const name of backgroundClasses) {\n  try {\n    if (!cls(name)) continue;\n    hook(name, \"layoutSubviews\", (self, orig) => {\n      const result = orig();\n      after(0.02, apply);\n      return result;\n    });\n  } catch (e) {}\n}\n\napply();\nevery(1.5, apply);\nonPrefs(() => { restore(); apply(); });\nonSwitch(state => {\n  on = state;\n  if (on) apply(); else restore();\n});\n"
+}

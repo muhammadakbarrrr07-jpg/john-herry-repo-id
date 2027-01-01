@@ -1,0 +1,27 @@
+{
+ "id": "com.jbjfnb666.yourdismissed",
+ "name": "Thêm nút huỷ cho popup\nYourDismissedTY · 弹窗补取消键",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Menambahkan tombol batal ke dialog yang tidak memilikinya (mungkin termasuk lembar aksi).",
+ "section": "Sistem",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Tambahkan \"Batal\" ke popup tanpa tombol batal",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "sheets",
+   "title": "Juga terapkan ke menu aksi",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "Versi port skrip YourDismissedTY asli (Cypwn xyz.cypwn.yourdismissedty)."
+  }
+ ],
+ "script": "\nfunction responds(o, s) { if (!o) return false; try { return !!o.call(\"respondsToSelector:\", s); } catch (e) { return false; } }\nlet busy = false;\nhook(\"UIAlertController\", \"viewWillAppear:\", (self, orig, animated) => {\n  if (pref(\"enabled\") && !busy) {\n    busy = true;\n    try {\n      const ps = responds(self, \"preferredStyle\") ? Number(self.call(\"preferredStyle\")) : 1;\n      const want = ps === 1 || (ps === 0 && pref(\"sheets\"));\n      if (want && responds(self, \"actions\")) {\n        const acts = self.call(\"actions\") || [];\n        let hasCancel = false;\n        for (const a of acts) { try { if (Number(a.call(\"style\")) === 1) { hasCancel = true; break; } } catch (e) { } }\n        if (!hasCancel) {\n          const AA = cls(\"UIAlertAction\");\n          if (AA) { const c = AA.call(\"actionWithTitle:style:handler:\", \"Cancel\", 1, null); if (c) { self.call(\"addAction:\", c); log(\"added Cancel\"); } }\n        }\n      }\n    } catch (e) { log(\"cancel: \" + e); }\n    busy = false;\n  }\n  orig(animated);\n});\nlog(\"started\");\n"
+}

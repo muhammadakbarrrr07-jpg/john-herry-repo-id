@@ -1,0 +1,21 @@
+{
+ "id": "com.jbjfnb666.lower",
+ "name": "Nhãn chữ thường\nLower · 小写标签",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Menampilkan label layar utama dan judul tombol dalam huruf kecil. (keluarga yang sama — pilih 1 dari 5)",
+ "section": "Layar Utama",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Huruf kecil teks SpringBoard",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "Versi port dari Lower asli (Cypwn xyz.cypwn.low)."
+  }
+ ],
+ "script": "\nhook(\"UILabel\", \"setText:\", (self, orig, text) => {\n  try { if (pref(\"enabled\") && typeof text === \"string\") text = text.toLowerCase(); } catch (e) { }\n  return orig(text);\n});\nhook(\"UIButton\", \"setTitle:forState:\", (self, orig, title, state) => {\n  try { if (pref(\"enabled\") && typeof title === \"string\") title = title.toLowerCase(); } catch (e) { }\n  return orig(title, state);\n});\nlog(\"started\");\n"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "com.jbjfnb666.hapticalert",
+ "name": "Rung khi có thông báo\nHapticAlert · 弹窗震动提醒",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Umpan balik haptik ringan setiap kali SpringBoard menampilkan peringatan sistem.",
+ "section": "Sistem",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Bergetar saat pengingat muncul",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "style",
+   "title": "Intensitas haptik",
+   "kind": "choice",
+   "default": "中等",
+   "options": [
+    "màu sáng",
+    "trung bình",
+    "Nặng"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Versi port skrip HapticAlert asli (Cypwn xyz.cypwn.hapticalert)."
+  }
+ ],
+ "script": "\nfunction responds(o, s) { if (!o) return false; try { return !!o.call(\"respondsToSelector:\", s); } catch (e) { return false; } }\nconst STYLES = [\"浅色\", \"中等\", \"重\"];\nhook(\"UIAlertController\", \"viewWillAppear:\", (self, orig, animated) => {\n  orig(animated);\n  if (!pref(\"enabled\")) return;\n  try {\n    let st = STYLES.indexOf(String(pref(\"style\"))); if (st < 0) st = 1;\n    const G = cls(\"UIImpactFeedbackGenerator\"); if (!G) return;\n    const gen = G.call(\"alloc\").call(\"initWithStyle:\", st);\n    if (gen && responds(gen, \"impactOccurred\")) gen.call(\"impactOccurred\");\n  } catch (e) { log(\"haptic: \" + e); }\n});\nlog(\"started\");\n"
+}

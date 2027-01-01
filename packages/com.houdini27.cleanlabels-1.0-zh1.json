@@ -1,0 +1,10 @@
+{
+ "id": "com.houdini27.cleanlabels",
+ "name": "Ẩn tên icon\nCleanLabels · 隐藏图标名称",
+ "version": "1.0-zh1",
+ "author": "Houdini27 · 007over汉化",
+ "description": "Penulis: Houdini27 · 007over汉化 — ⚠️ Eksperimental · Menyembunyikan nama aplikasi di bawah ikon layar utama dan dock, ikon dan lencana tetap ada. (Keluarga sembunyi/tampil label ikon yang sama — pilih 1 dari 5)",
+ "section": "Layar Utama",
+ "prefs": [],
+ "script": "// CleanLabels - hide SBIconView labels via setLabelHidden: and _shouldShowLabel.\nlet on = true;\n\ntry {\n  hook(\"SBIconView\", \"_shouldShowLabel\", (self, orig) => false);\n} catch (e) { log(\"hook: \" + e); }\n\nfunction apply(hide) {\n  for (const icon of views(\"SBIconView\")) {\n    try {\n      if (icon.respondsToSelector_(\"setLabelHidden:\")) {\n        icon.setLabelHidden_(hide);\n        if (icon.respondsToSelector_(\"_updateLabel\")) icon._updateLabel();\n      }\n    } catch (e) {}\n  }\n}\n\napply(true);\nonPrefs(() => apply(on));\nonSwitch(state => { on = state; apply(on); });\nevery(2, () => apply(on));\n"
+}

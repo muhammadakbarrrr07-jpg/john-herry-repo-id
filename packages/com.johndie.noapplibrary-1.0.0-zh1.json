@@ -1,0 +1,10 @@
+{
+ "id": "com.johndie.noapplibrary",
+ "name": "Ẩn App Library\nNo App Library · 隐藏资源库",
+ "version": "1.0.0-zh1",
+ "author": "Jond_ie · 007over汉化",
+ "description": "Penulis: Jond_ie · 007over汉化 — Tidak ada halaman App Library setelah halaman layar utama terakhir. (keluarga App Library yang sama — pilih 1 dari 4)",
+ "section": "Layar Utama",
+ "prefs": [],
+ "script": "// No App Library for jinsb, iOS 27: the Home Screen ends with its last page.\nconst VERSION = \"1.0.0-zh1\";\nconst none = always(\"SBRootFolderView\", \"trailingCustomPageCount\", 0);\nconst root = () => cls(\"SBIconController\").sharedInstance().iconManager().rootFolderController();\nfunction refresh() {\n  const controller = root(), view = controller.rootFolderView();\n  const last = Number(view.iconListViewCount()) + Number(view.leadingCustomPageCount()) - 1;\n  if (Number(view.currentPageIndex()) > last) controller.call(\"setCurrentPageIndex:animated:\", last, false);\n  view.call(\"_updatePageControlNumberOfPages\");\n  view.setNeedsLayout();\n  view.layoutIfNeeded();\n}\nonSwitch(on => { none(!!on); refresh(); });\nafter(0.5, () => { refresh(); log(\"No App Library\", VERSION, \"ready\"); });\n"
+}

@@ -1,0 +1,36 @@
+{
+ "id": "com.jbjfnb666.folderplus",
+ "name": "Tăng cường thư mục\nFolderPlus · 文件夹增强",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Menampilkan lebih banyak baris ikon di dalam folder (4 kolom) dan dapat menyembunyikan judul folder. (keluarga yang sama — pilih 1 dari 10)",
+ "section": "Layar Utama",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "FolderPlus (jumlah baris + sembunyikan judul)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "rows",
+   "title": "Jumlah baris ikon folder (4 kolom)",
+   "kind": "slider",
+   "default": 5,
+   "min": 2,
+   "max": 8,
+   "step": 1
+  },
+  {
+   "key": "hideTitle",
+   "title": "Sembunyikan judul folder",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "Versi port skrip FolderPlus lite asli (Cypwn xyz.cypwn.folderplus)."
+  }
+ ],
+ "script": "\nfunction responds(o, s) { if (!o) return false; try { return !!o.call(\"respondsToSelector:\", s); } catch (e) { return false; } }\nhook(\"SBIconListFlowLayout\", \"maximumIconCount\", (self, orig) => {\n  if (pref(\"enabled\")) {\n    try {\n      const cfg = self.call(\"layoutConfiguration\");\n      if (cfg && responds(cfg, \"isOldFolder\") && cfg.call(\"isOldFolder\")) { let r = Number(pref(\"rows\")); if (!(r >= 2)) r = 5; if (r > 8) r = 8; return r * 4; }\n    } catch (e) { }\n  }\n  return orig();\n});\nhook(\"SBFolderTitleTextField\", \"setHidden:\", (self, orig, h) => orig((pref(\"enabled\") && pref(\"hideTitle\")) ? true : h));\nlog(\"started\");\n"
+}

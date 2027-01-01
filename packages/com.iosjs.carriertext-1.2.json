@@ -1,0 +1,33 @@
+{
+ "id": "com.iosjs.carriertext",
+ "name": "Chữ nhà mạng\nCarrier Text · 运营商文字",
+ "version": "1.2",
+ "author": "iosjs",
+ "description": "Penulis: iosjs — Ganti teks operator di status bar dengan teks Anda sendiri. Anda dapat mengubahnya kapan saja di pengaturan. (Pilih 1 dari 3 opsi \"teks operator\" sejenis, jangan aktifkan bersamaan.)",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "✏️ Masukkan teks yang ingin Anda tampilkan di bawah"
+  },
+  {
+   "key": "carrier",
+   "title": "Teks yang ditampilkan",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "kind": "note",
+   "title": "Kosong = tidak diubah dan nama asli operator dikembalikan."
+  },
+  {
+   "kind": "note",
+   "title": "Setelah melakukan perubahan, tutup jinsb dan inject ulang agar berlaku."
+  },
+  {
+   "kind": "note",
+   "title": "— sumber iosjs · Penulis iosjs"
+  }
+ ],
+ "script": "// CarrierText v1.1 - 类名按真机日志修正为 STUIStatusBarStringView\nconst CARRIERS = [\"中国联通\", \"China Unicom\", \"中国移动\", \"China Mobile\", \"中国电信\", \"China Telecom\"];\nfunction wanted() { const t = pref(\"carrier\"); return t ? String(t) : \"\"; }\nhook(\"STUIStatusBarStringView\", \"setText:\", (self, orig, text) => {\n  const t = wanted();\n  if (t && CARRIERS.includes(String(text))) orig(t);\n  else orig(text);\n});\nfunction refresh() {\n  const t = wanted();\n  if (!t) return;\n  for (const v of views(\"STUIStatusBarStringView\")) {\n    try { if (CARRIERS.includes(String(v.text()))) v.setText_(t); } catch (e) {}\n  }\n}\nrefresh();\nonPrefs(refresh);\nevery(5, refresh);\n"
+}

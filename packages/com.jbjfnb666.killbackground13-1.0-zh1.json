@@ -1,0 +1,21 @@
+{
+ "id": "com.jbjfnb666.killbackground13",
+ "name": "Xoá ứng dụng nền\nKillBackground13 · 清空后台",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Otomatis membuang semua kartu aplikasi setiap kali app switcher muncul. (keluarga tutup-semua yang sama — pilih 1 dari 4)",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Akhiri semua aplikasi saat App Switcher muncul",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "Port skrip KillBackground13 lite asli (Cypwn xyz.cypwn.killbackground13); lihat juga KillControl."
+  }
+ ],
+ "script": "\nfunction responds(o, s) { if (!o) return false; try { return !!o.call(\"respondsToSelector:\", s); } catch (e) { return false; } }\nhook(\"SBFluidSwitcherViewController\", \"viewDidAppear:\", (self, orig, animated) => {\n  orig(animated);\n  if (!pref(\"enabled\")) return;\n  after(0.6, () => {\n    try {\n      const C = cls(\"SBMainSwitcherControllerCoordinator\"); if (!C || !responds(C, \"sharedInstance\")) return;\n      const coord = C.call(\"sharedInstance\"); if (!coord) return;\n      let layouts = null;\n      if (responds(coord, \"recentAppLayouts\")) layouts = coord.call(\"recentAppLayouts\"); else if (responds(coord, \"_recentAppLayouts\")) layouts = coord.call(\"_recentAppLayouts\");\n      if (!layouts || !layouts.length) return;\n      let n = 0;\n      if (responds(coord, \"_removeAppLayout:forReason:\")) { for (const l of layouts) { try { coord.call(\"_removeAppLayout:forReason:\", l, 0); n++; } catch (e) { } } }\n      log(\"removed \" + n);\n    } catch (e) { log(\"kill: \" + e); }\n  });\n});\nlog(\"started\");\n"
+}

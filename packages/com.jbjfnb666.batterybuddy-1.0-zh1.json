@@ -1,0 +1,21 @@
+{
+ "id": "com.jbjfnb666.batterybuddy",
+ "name": "Đổi màu pin\nBatteryBuddy · 电池变色",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Ubah warna ikon baterai di status bar: hijau saat mengisi daya, merah saat baterai lemah, dan putih selain itu. (Pilih 1 dari 11 opsi \"Perubahan Warna/Gaya Baterai\" dengan jenis yang sama. Jangan aktifkan bersamaan.)",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Warna baterai lucu",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "Versi port skrip dari BatteryBuddy lite asli (Cypwn xyz.cypwn.batterybuddy)."
+  }
+ ],
+ "script": "\nfunction responds(o, s) { if (!o) return false; try { return !!o.call(\"respondsToSelector:\", s); } catch (e) { return false; } }\nhook(\"_UIBatteryView\", \"layoutSubviews\", (self, orig) => {\n  orig();\n  if (!pref(\"enabled\")) return;\n  try {\n    let st = 0; const D = cls(\"UIDevice\"); if (D) { const dev = D.call(\"currentDevice\"); if (dev && responds(dev, \"batteryState\")) st = Number(dev.call(\"batteryState\")); }\n    const U = cls(\"UIColor\"); if (!U) return;\n    const c = st === 2 ? U.call(\"systemGreenColor\") : (st === 1 ? U.call(\"systemRedColor\") : U.call(\"whiteColor\"));\n    if (c && responds(self, \"setTintColor:\")) self.call(\"setTintColor:\", c);\n  } catch (e) { }\n});\nlog(\"started\");\n"
+}

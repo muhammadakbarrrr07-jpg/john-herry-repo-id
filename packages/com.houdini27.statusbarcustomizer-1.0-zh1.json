@@ -1,0 +1,41 @@
+{
+ "id": "com.houdini27.statusbarcustomizer",
+ "name": "Ẩn mục trạng thái\nStatusBarCustomizer · 状态栏隐藏",
+ "version": "1.0-zh1",
+ "author": "Houdini27 · 007over汉化",
+ "description": "Penulis: Houdini27 · 007over汉化 — ⚠️ Eksperimental · Sembunyikan item status bar layar utama yang dipilih (Baterai/Operator/Wi-Fi/Sinyal/Waktu). (\"Sembunyikan Elemen Status Bar\" sejenis: pilih 1 dari 8, jangan aktifkan bersamaan)",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "key": "battery",
+   "title": "Sembunyikan baterai",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "carrier",
+   "title": "Sembunyikan operator",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "wifi",
+   "title": "Sembunyikan Wi-Fi",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "signal",
+   "title": "Sembunyikan sinyal seluler",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "time",
+   "title": "Sembunyikan waktu",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "// StatusBarCustomizer - hide selected status-bar item views in SpringBoard.\nlet on = true;\nconst targets = {\n  battery: [\"UIStatusBarBatteryItemView\", \"UIStatusBarBatteryPercentItemView\"],\n  carrier: [\"UIStatusBarCellularOperatorNameItemView\", \"UIStatusBarServiceItemView\"],\n  wifi: [\"UIStatusBarWifiItemView\", \"UIStatusBarWiFiItemView\"],\n  signal: [\"UIStatusBarSignalStrengthItemView\", \"UIStatusBarCellularSignalStrengthItemView\"],\n  time: [\"UIStatusBarTimeItemView\"]\n};\n\nfunction hidden(key) {\n  return !!pref(key);\n}\n\nfunction apply() {\n  for (const key of Object.keys(targets)) {\n    const hide = on && hidden(key);\n    for (const name of targets[key]) {\n      let list;\n      try { list = views(name); } catch (e) { continue; }\n      if (!list) continue;\n      for (let i = 0; i < list.length; i++) {\n        try {\n          whenGone(list[i], \"setHidden:\", 0);\n          list[i].setHidden_(hide);\n        } catch (e) {}\n      }\n    }\n  }\n}\n\napply();\nevery(1.5, apply);\nonPrefs(apply);\nonSwitch(state => { on = state; apply(); });\n"
+}

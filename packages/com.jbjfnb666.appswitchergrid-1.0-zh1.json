@@ -1,0 +1,21 @@
+{
+ "id": "com.jbjfnb666.appswitchergrid",
+ "name": "Bố cục lưới đa nhiệm\nAppSwitcherGrid · 多任务网格布局",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Membuat pengalih aplikasi menggunakan tata letak grid / grup kartu SpringBoard. (keluarga kartu App Switcher yang sama — pilih 1 dari 7)",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Pengalih aplikasi grid gaya iPad",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "Versi port skrip dari AppSwitcherGrid asli."
+  }
+ ],
+ "script": "\nhook(\"SBAppSwitcherSettings\", \"switcherStyle\", (self, orig) => pref(\"enabled\") ? 2 : orig());\nlog(\"started\");\n"
+}

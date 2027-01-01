@@ -1,0 +1,27 @@
+{
+ "id": "com.jbjfnb666.tingelite",
+ "name": "Đổi màu huy hiệu\nTingeLite · 角标变色",
+ "version": "1.0-zh1",
+ "author": "jbjfnb666 · 007over汉化",
+ "description": "Penulis: jbjfnb666 · 007over汉化 — Mewarnai lencana notifikasi layar utama.",
+ "section": "Layar Utama",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Warnai ikon sudut layar utama",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "badgeColor",
+   "title": "Warna kartu (#RRGGBB)",
+   "kind": "text",
+   "default": "#FF3B30"
+  },
+  {
+   "kind": "note",
+   "title": "Port skrip TingeLite asli (subset warna lencana Tinge 26)."
+  }
+ ],
+ "script": "\nfunction hexColor(hex, alpha) {\n  if (!hex || typeof hex !== \"string\") return null;\n  let s = String(hex).trim().replace(\"#\", \"\"); if (s.length !== 6) return null;\n  const v = parseInt(s, 16); if (!isFinite(v)) return null;\n  const C = cls(\"UIColor\"); if (!C) return null;\n  const a = alpha == null ? 1 : Math.max(0, Math.min(1, alpha));\n  try { return C.call(\"colorWithRed:green:blue:alpha:\", ((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255, a); } catch (e) { return null; }\n}\n\nfunction responds(o, s) { if (!o) return false; try { return !!o.call(\"respondsToSelector:\", s); } catch (e) { return false; } }\nfunction apply(badge) {\n  if (!badge || !pref(\"enabled\") || !responds(badge, \"setOverrideBadgeBackgroundColor:\")) return;\n  try { const c = hexColor(String(pref(\"badgeColor\") || \"#FF3B30\"), 1); if (c) badge.call(\"setOverrideBadgeBackgroundColor:\", c); } catch (e) { }\n}\nhook(\"SBIconBadgeView\", \"layoutSubviews\", (self, orig) => { orig(); apply(self); });\nhook(\"SBIconBadgeView\", \"configureForIcon:infoProvider:\", (self, orig, icon, provider) => { orig(icon, provider); apply(self); });\nhook(\"SBIconBadgeView\", \"configureAnimatedForIcon:infoProvider:animator:\", (self, orig, icon, provider, animator) => { orig(icon, provider, animator); apply(self); });\nonPrefs(() => { for (const b of views(\"SBIconBadgeView\")) apply(b); });\nlog(\"started\");\n"
+}
