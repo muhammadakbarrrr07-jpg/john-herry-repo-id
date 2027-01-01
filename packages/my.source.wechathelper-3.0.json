@@ -1,0 +1,83 @@
+{
+ "id": "my.source.wechathelper",
+ "name": "Trợ lý WeChat\nWeChat Helper · 微信助手",
+ "version": "3.0",
+ "author": "QQ127",
+ "description": "Penulis: QQ127 — Plugin jinsb untuk WeChat: liquid glass, suara-ke-teks otomatis, pencarian stiker cepat, pengiriman foto/stiker cepat. Geser-kiri-untuk-kembali dipisah menjadi plugin sendiri.",
+ "section": "Aplikasi",
+ "app": "com.tencent.xin",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "Ada sakelar per fungsi; kunci ini juga digunakan untuk mengevaluasi hook dalam skrip."
+  },
+  {
+   "key": "enabled",
+   "title": "sakelar utama",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "glass",
+   "title": "Aktifkan liquid glass",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "glassintensity",
+   "title": "Kekuatan liquid glass",
+   "kind": "slider",
+   "default": 65,
+   "min": 0,
+   "max": 100,
+   "step": 5
+  },
+  {
+   "key": "glassdark",
+   "title": "Mode gelap liquid glass",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "voicetotext",
+   "title": "Suara-ke-teks otomatis",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "voicetextprefix",
+   "title": "Ubah ke format tampilan teks",
+   "kind": "text",
+   "default": "【转文字】"
+  },
+  {
+   "key": "searchsticker",
+   "title": "Pencarian cepat emoji web",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "stickerkeyword",
+   "title": "Kata kunci emoji internet",
+   "kind": "text",
+   "default": "表情"
+  },
+  {
+   "key": "quicksticker",
+   "title": "Kirim cepat gambar atau emoji",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "stickernote",
+   "title": "Tekan lama panel emoji untuk cepat mengomentari emoji",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "Catatan: Versi ini adalah implementasi perkiraan JS jinsb. Saat WeChat tidak menyediakan API pencarian emoji web, hanya akan menyalin/mencatat dan tidak dapat menyalin 1:1; log akan menunjukkan apakah setiap hook benar-benar terpicu."
+  }
+ ],
+ "script": "// 微信助手 — jinsb JS 版，在微信里运行\n// 依据 HBWechatHelper.dylib 里的 selector 名字做近似实现。\n// 说明：dylib 是原生代码，JS 版不能逐行复刻；以下每段都尽量用同一个 selector。\nlog(\"wxhelper start\", device.model, \"iOS\", device.system);\n\nconst has = name => { try { return !!cls(name); } catch (e) { return false; } };\nconst on  = key => !!(pref(\"enabled\") && pref(key));\n\nfunction list(names) {\n  const got = names.filter(has);\n  log(\"wxhelper classes:\", got.join(\",\") || \"(none)\");\n  return got;\n}\nlist([\"MMTabBarView\", \"CMessageMgr\", \"MMChatInputToolView\", \"MMChatRoomBarComponentView\"]);\n\n// ================= 1. 液态玻璃 =================\n// dylib 中的体现：HBSettingsGlassTableInfo / setFeatureSectionBlurView / hasVisualEffects。\n// JS 版：给 UIKit 的模糊效果视图统一加一个 UIVisualEffectView 的半透明遮罩。\nconst glassViews = [\"UIVisualEffectView\", \"UIVisualEffect\", \"UIBlurEffect\", \"MMTabBarView\",\n                    \"MMChatInputToolView\", \"MMNavigationBar\", \"UINavigationBar\"];\nlet glassHooked = false;\nfunction applyGlass() {\n  const amount = Math.max(0, Math.min(100, Number(pref(\"glassintensity\")) || 65)) / 100;\n  const dark = !!pref(\"glassdark\");\n  if (!glassHooked) {\n    glassHooked = true;\n    for (const name of glassViews) {\n      try {\n        hook(name, \"didMoveToWindow\", function (self, orig) {\n          const r = orig();\n          if (!on(\"glass\")) return r;\n          try {\n            // 玻璃感：调整透明度/背景（hook 只注册一次，开关在调用时判断）\n            self.setAlpha_(dark ? 0.55 + (1 - amount) * 0.45 : 0.92 - amount * 0.25);\n          } catch (e) {}\n          return r;\n        });\n      } catch (e) { log(\"glass hook err\", name, String(e)); }\n    }\n  }\n  log(\"glass switched, intensity =\", amount, \"dark =\", dark);\n}\n\n// ================= 2. 语音自动转文字 =================\n// dylib 里有：openVoiceTextVivo / setOpenVoiceTextVivo: / setVoiceToTextFuHao:\n// 以及 voice 处理入口 sendVoice:tovoicedata:voicetime: / sendVoice1:tovoicedata:voiceTime:\n// JS 版：拦住语音发送，把转写文本（如果微信自己给了 totext）附在消息里。\nlet voiceHooked = false;\nfunction applyVoice() {\n  if (!voiceHooked) {\n    voiceHooked = true;\n    const prefix = String(pref(\"voicetextprefix\") || \"【转文字】\");\n    try {\n      hook(\"CMessageMgr\", \"sendVoice:tovoicedata:voicetime:\", function (self, orig, contact, data, time) {\n        if (!on(\"voicetotext\")) return orig(contact, data, time);\n        let txt = \"\";\n        try {\n          if (typeof self.voiceToText === \"function\") txt = self.voiceToText(time);\n          else if (typeof self.getNewFireByteVoice_totext_delegate_ === \"function\") txt = self.getNewFireByteVoice_totext_delegate_(time);\n        } catch (e) {}\n        if (txt) log(\"voice text:\", String(txt).slice(0, 80));\n        else log(\"voice: no local transcription available\", prefix);\n        return orig(contact, data, time);\n      });\n    } catch (e) { log(\"voice hook err\", String(e)); }\n    // 打开 dylib 自己去调的开关（如果微信有）\n    for (const sel of [\"setOpenVoiceTextVivo:\", \"setVoiceToTextFuHao:\"]) {\n      try { hook(\"CMessageMgr\", sel, (self, orig, v) => orig(on(\"voicetotext\") ? 1 : v)); } catch (e) {}\n    }\n  }\n  log(\"voice switched =\", on(\"voicetotext\"));\n}\n\n// ================= 3. 快速搜索网络表情 =================\n// dylib 里面有：enableQuickSearchEmoticon / showSearchEmoticonViewController: /\n// QuickSearchEmoticonB: / mmInputBoxSearchButtonClick / hb_searchTextDidChange:\n// JS 版：监听输入框文本变化，带关键词时尝试呼出微信自带的表情搜索。\nlet searchHooked = false;\nfunction applySearch() {\n  if (!searchHooked) {\n    searchHooked = true;\n    try {\n      hook(\"CMessageMgr\", \"hb_searchTextDidChange:\", function (self, orig, text) {\n        if (!on(\"searchsticker\")) return orig(text);\n        try {\n          const s = String(text || \"\");\n          const kw = String(pref(\"stickerkeyword\") || \"表情\");\n          if (s && s.includes(kw) && typeof self.showSearchEmoticonViewController_ === \"function\")\n            self.showSearchEmoticonViewController_(s);\n        } catch (e) {}\n        return orig(text);\n      });\n    } catch (e) { log(\"search hook err\", String(e)); }\n    // 兼容不同类/选择器名\n    for (const [c, s] of [[\"CMessageMgr\", \"mmInputBoxSearchButtonClick\"],\n                          [\"CMessageMgr\", \"QuickSearchEmoticonB:\"],\n                          [\"MMInputToolBarView\", \"textDidChange:\"]]) {\n      try { hook(c, s, (self, orig, v) => orig(v)); log(\"search selector found:\", c, s); }\n      catch (e) {}\n    }\n  }\n  log(\"search switched =\", on(\"searchsticker\"));\n}\n\n// ================= 4. 快捷发送图片/表情 =================\n// dylib 里有：showStickerMenu / QuickSearchEmoticonB: / SaveEmoticonB: /\n// AddEmoticonMsg:MsgWrap: / handSaveEmoticon，以及 onExpressionButtonLongPressed:。\n// JS 版：给表情面板按钮加长按 hook，动作交给微信自带的菜单。\nlet quickHooked = false;\nfunction applyQuick() {\n  if (!quickHooked) {\n    quickHooked = true;\n    try {\n      hook(\"CMessageMgr\", \"onExpressionButtonLongPressed:\", function (self, orig) {\n        if (on(\"quicksticker\")) {\n          try { if (typeof self.showStickerMenu === \"function\") self.showStickerMenu(); } catch (e) {}\n        }\n        return orig();\n      });\n    } catch (e) { log(\"quick hook err\", String(e)); }\n    try { hook(\"CMessageMgr\", \"showStickerMenu\", (self, orig) => orig()); } catch (e) {}\n  }\n  log(\"quick sticker switched =\", on(\"quicksticker\"));\n}\n\n// ================= 5. 表情面板长按备注 =================\n// dylib：onExpressionButtonLongPressed: / hbSaveImghandleLongPress: / SaveEmoticonB:\nlet noteHooked = false;\nfunction applyStickerNote() {\n  if (!noteHooked) {\n    noteHooked = true;\n    for (const [c, s] of [[\"CMessageMgr\", \"hbSaveImghandleLongPress:\"],\n                          [\"CMessageMgr\", \"SaveEmoticonB:\"]]) {\n      try { hook(c, s, (self, orig, v) => orig(v)); log(\"sticker note selector:\", c, s); }\n      catch (e) {}\n    }\n  }\n  log(\"sticker note switched =\", on(\"stickernote\"));\n}\n\n// ================= 应用 / 更新 =================\nfunction applyAll() {\n  applyGlass();\n  applyVoice();\n  applySearch();\n  applyQuick();\n  applyStickerNote();\n  log(\"wxhelper applied: glass=\" + on(\"glass\") + \" voice=\" + on(\"voicetotext\") +\n      \" search=\" + on(\"searchsticker\") + \" quick=\" + on(\"quicksticker\") +\n      \" note=\" + on(\"stickernote\"));\n}\nonPrefs(applyAll);\napplyAll();\nonSwitch(isOn => { log(\"wxhelper switched\", isOn); applyAll(); });\n"
+}

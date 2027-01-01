@@ -1,0 +1,29 @@
+{
+ "id": "local.wechat.antirevoke",
+ "name": "Chống thu hồi WeChat\nAnti-Recall (core) · 防撤回核心",
+ "version": "1.1",
+ "author": "after chunqing-ios anti-revoke hooks (MIT)",
+ "description": "Penulis: after chunqing-ios anti-revoke hooks (MIT) — Mempertahankan pesan yang ditarik. v1.1: secara bawaan hanya meng-hook gerbang utama MessageRevokeMgr, gerbang cadangan CMessageMgr nonaktif secara bawaan. Penarikan sendiri juga diblokir, tanpa pemberitahuan atau sorotan. Keluar dari WeChat memerlukan inject ulang. (keluarga yang sama — pilih 1 dari 4)",
+ "section": "Aplikasi",
+ "app": "com.tencent.xin",
+ "prefs": [
+  {
+   "default": true,
+   "key": "primary",
+   "kind": "switch",
+   "title": "Gerbang utama MessageRevokeMgr (aktifkan ini saja dulu)"
+  },
+  {
+   "default": false,
+   "key": "fallback",
+   "kind": "switch",
+   "title": "Gerbang cadangan CMessageMgr (gerbang utama tidak bekerja, aktifkan lagi)"
+  },
+  {
+   "key": "n1",
+   "kind": "note",
+   "title": "Target: WeChat 8.0.81. Uji dulu di akun kecil; jika crash, nonaktifkan plugin, tutup paksa WeChat dan buka lagi untuk memulihkan, serta catat gerbang mana yang gagal saat diaktifkan."
+  }
+ ],
+ "script": "// WeChat anti-revoke (core) v1.1 for jinsb.\n// Hook points after chunqing-ios (MIT): MessageRevokeMgr / CMessageMgr onRevokeMsg:\n// always() is the documented way to make a method do nothing on every thread.\n// v1.1 diagnostic split: only the primary hook installs by default.\n// The fallback hook is not even installed until its switch is turned on,\n// so a crash can be attributed to one hook at a time.\n\nconst hooks = [\n  { name: \"MessageRevokeMgr\", key: \"primary\" },\n  { name: \"CMessageMgr\", key: \"fallback\" }\n];\nconst turns = {};\n\nfunction ensure(name) {\n  if (turns[name]) return true;\n  if (!cls(name)) {\n    log(\"WeChatAntiRevoke: class missing: \" + name);\n    return false;\n  }\n  turns[name] = always(name, \"onRevokeMsg:\", 0);\n  log(\"WeChatAntiRevoke: hooked \" + name + \" onRevokeMsg:\");\n  return true;\n}\n\nfunction apply() {\n  for (const h of hooks) {\n    const on = !!pref(h.key);\n    if (on) ensure(h.name);\n    if (turns[h.name]) turns[h.name](on);\n  }\n}\n\napply();\nonPrefs(apply);\n"
+}
