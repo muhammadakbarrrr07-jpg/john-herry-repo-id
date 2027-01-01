@@ -1,0 +1,75 @@
+{
+ "id": "com.leguan.jinsb.notifshield",
+ "name": "Peredam Notifikasi & Pelindung Privasi · NotifShield",
+ "version": "1.0.0",
+ "author": "樂樂觀",
+ "description": "Menyenyapkan notifikasi promo berdasarkan kata kunci/app secara lokal, dan menyembunyikan pratinjau notifikasi sensitif (kode OTP/info keuangan) di layar kunci. Ada mode coba-coba yang hanya mencatat log. Tanpa internet sama sekali.",
+ "section": "02 Layar Kunci & Notifikasi",
+ "prefs": [
+  {
+   "key": "enableFilter",
+   "title": "Nyalakan penyaring notifikasi promo",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dryRun",
+   "title": "Mode coba-coba (hanya catat log, tidak benar-benar memblokir)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "blockKeywords",
+   "title": "Kata kunci yang diblokir (pisah pakai koma)",
+   "kind": "text",
+   "default": "promo,diskon,flash sale,gratis ongkir,cashback,voucher,kupon,hadiah,undian,berlangganan sekarang"
+  },
+  {
+   "key": "blockApps",
+   "title": "Bundle ID app yang langsung disenyapkan (pisah pakai koma)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "whitelistApps",
+   "title": "App yang selalu diloloskan (pisah pakai koma)",
+   "kind": "text",
+   "default": "com.apple.MobileSMS,com.apple.mobilephone,com.apple.mobiletimer"
+  },
+  {
+   "key": "enablePrivacy",
+   "title": "Nyalakan penutup pratinjau sensitif di layar kunci",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "privacyApps",
+   "title": "Bundle ID app yang pratinjaunya ditutup di layar kunci (pisah pakai koma)",
+   "kind": "text",
+   "default": "net.whatsapp.WhatsApp,com.apple.MobileSMS"
+  },
+  {
+   "key": "privacyKeywords",
+   "title": "Kata kunci sensitif yang ditutup di layar kunci (pisah pakai koma)",
+   "kind": "text",
+   "default": "otp,kode verifikasi,kode otp,saldo,transfer,pembayaran,tagihan,kata sandi"
+  },
+  {
+   "key": "privacyMaskText",
+   "title": "Teks pengganti pratinjau yang ditutup",
+   "kind": "text",
+   "default": "Pratinjau sensitif disembunyikan · Buka kunci untuk melihat"
+  },
+  {
+   "key": "maskTitleToo",
+   "title": "Judul notifikasi ikut ditutup juga",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "Catatan: penyaringan hanya berjalan di daftar notifikasi/tampilan layar kunci, tidak mengganggu alarm, panggilan masuk, dan app yang diloloskan. Perubahan pengaturan langsung berlaku. Buka halaman log jinsb dan cari [NotifShield] untuk melihat catatan notifikasi yang kena saring."
+  }
+ ],
+ "script": "// NotifShield for jinsb (iOS 27)\n// 1. Keyword / Bundle ID notification noise filter\n// 2. Lock-screen sensitive preview privacy shield\n// Pure local Objective-C hooks, zero network, safe respondsToSelector guards.\n\nconst TAG = \"[NotifShield]\";\nlet on = true;\nlet hooked = 0;\nlet blockedCount = 0;\nlet maskedCount = 0;\n\nfunction has(obj, sel) {\n  try { return !!obj && !!obj.call(\"respondsToSelector:\", sel); } catch (e) { return false; }\n}\n\nfunction safeCall(obj, sel, ...args) {\n  try {\n    if (!has(obj, sel)) return null;\n    return obj.call(sel, ...args);\n  } catch (e) {\n    return null;\n  }\n}\n\nfunction safeStr(v) {\n  if (v === null || v === undefined) return \"\";\n  try { return String(v); } catch (e) { return \"\"; }\n}\n\nfunction parseList(key) {\n  const raw = safeStr(pref(key) || \"\");\n  return raw\n    .split(/[,，\\n;；]/)\n    .map(s => s.trim().toLowerCase())\n    .filter(Boolean);\n}\n\nfunction isLocked() {\n  try {\n    const k = cls(\"SBLockScreenManager\");\n    if (!k) return false;\n    const mgr = k.sharedInstance();\n    if (!mgr) return false;\n    if (has(mgr, \"isUILocked\")) return !!mgr.isUILocked();\n    if (has(mgr, \"isLockScreenActive\")) return !!mgr.isLockScreenActive();\n    return false;\n  } catch (e) {\n    return false;\n  }\n}\n\nfunction extractInfo(req) {\n  if (!req) return { bundleId: \"\", title: \"\", subtitle: \"\", message: \"\", content: null };\n  let bundleId = safeStr(safeCall(req, \"sectionIdentifier\"));\n  let content = safeCall(req, \"content\");\n  if (!bundleId) {\n    const bulletin = safeCall(req, \"bulletin\");\n    if (bulletin) bundleId = safeStr(safeCall(bulletin, \"sectionID\"));\n  }\n  const title = content ? safeStr(safeCall(content, \"title\")) : \"\";\n  const subtitle = content ? safeStr(safeCall(content, \"subtitle\")) : \"\";\n  const message = content ? safeStr(safeCall(content, \"message\")) : \"\";\n  return { bundleId, title, subtitle, message, content };\n}\n\nfunction shouldBlock(info) {\n  if (!pref(\"enableFilter\")) return null;\n  const bid = info.bundleId.toLowerCase();\n  const whitelist = parseList(\"whitelistApps\");\n  if (bid && whitelist.some(w => bid === w || bid.includes(w))) return null;\n\n  const blockApps = parseList(\"blockApps\");\n  if (bid && blockApps.some(b => bid === b || bid.includes(b))) {\n    return `App disenyapkan (${info.bundleId})`;\n  }\n\n  const keywords = parseList(\"blockKeywords\");\n  if (keywords.length) {\n    const text = (info.title + \" \" + info.subtitle + \" \" + info.message).toLowerCase();\n    for (const kw of keywords) {\n      if (text.includes(kw)) return `Kata kunci \"${kw}\"`;\n    }\n  }\n  return null;\n}\n\nfunction shouldMask(info) {\n  if (!pref(\"enablePrivacy\")) return null;\n  if (!isLocked()) return null;\n\n  const bid = info.bundleId.toLowerCase();\n  const privacyApps = parseList(\"privacyApps\");\n  if (bid && privacyApps.some(a => bid === a || bid.includes(a))) {\n    return `App sensitif (${info.bundleId})`;\n  }\n\n  const keywords = parseList(\"privacyKeywords\");\n  if (keywords.length) {\n    const text = (info.title + \" \" + info.subtitle + \" \" + info.message).toLowerCase();\n    for (const kw of keywords) {\n      if (text.includes(kw)) return `Kata sensitif \"${kw}\"`;\n    }\n  }\n  return null;\n}\n\nfunction applyMask(info) {\n  const maskText = safeStr(pref(\"privacyMaskText\") || \"Pratinjau sensitif disembunyikan · Buka kunci untuk melihat\");\n  const c = info.content;\n  if (!c) return false;\n  let changed = false;\n  if (has(c, \"setMessage:\")) {\n    safeCall(c, \"setMessage:\", maskText);\n    changed = true;\n  }\n  if (pref(\"maskTitleToo\") && has(c, \"setTitle:\")) {\n    safeCall(c, \"setTitle:\", \"Notifikasi Pribadi\");\n    changed = true;\n  }\n  if (has(c, \"setSubtitle:\") && info.subtitle) {\n    safeCall(c, \"setSubtitle:\", \"\");\n  }\n  return changed;\n}\n\nfunction handleRequest(req, orig, ...args) {\n  if (!on || !req) return orig();\n  let info;\n  try {\n    info = extractInfo(req);\n  } catch (e) {\n    return orig();\n  }\n\n  // 1. Noise / promo spam filter\n  const blockReason = shouldBlock(info);\n  if (blockReason) {\n    blockedCount++;\n    if (pref(\"dryRun\")) {\n      log(TAG, `[Coba-coba · akan diblokir #${blockedCount}]`, blockReason, \"|\", info.bundleId, \"|\", info.title, \"-\", info.message.slice(0, 40));\n    } else {\n      log(TAG, `[Diblokir #${blockedCount}]`, blockReason, \"|\", info.bundleId, \"|\", info.title);\n      return true;\n    }\n  }\n\n  // 2. Lock-screen sensitive preview shield\n  const maskReason = shouldMask(info);\n  if (maskReason) {\n    maskedCount++;\n    if (pref(\"dryRun\")) {\n      log(TAG, `[Coba-coba · akan ditutup #${maskedCount}]`, maskReason, \"|\", info.bundleId);\n    } else {\n      const ok = applyMask(info);\n      log(TAG, `[Ditutup di layar kunci #${maskedCount}]`, ok ? \"ok\" : \"readonly-content\", maskReason, \"|\", info.bundleId);\n    }\n  }\n\n  return orig();\n}\n\nfunction tryHook(className, sel) {\n  const k = cls(className);\n  if (!k) return false;\n  const ok = hook(className, sel, (self, orig, req, ...rest) => handleRequest(req, orig, req, ...rest));\n  if (ok) {\n    hooked++;\n    log(TAG, \"Hook terpasang\", className, sel);\n  }\n  return ok;\n}\n\n// Primary iOS 13–27 notification list hooks\nconst targets = [\n  [\"NCNotificationStructuredListViewController\", \"insertNotificationRequest:\"],\n  [\"NCNotificationCombinedListViewController\", \"insertNotificationRequest:forCoalescedNotification:\"],\n  [\"NCNotificationMasterList\", \"insertNotificationRequest:\"],\n];\n\nfor (const [c, s] of targets) {\n  tryHook(c, s);\n}\n\n// Fallback / extra privacy protection on lock screen notification cell view\ntry {\n  if (cls(\"NCNotificationShortLookView\")) {\n    const ok = hook(\"NCNotificationShortLookView\", \"setPrimaryText:\", (self, orig, text) => {\n      if (!on || !pref(\"enablePrivacy\") || !isLocked()) return orig();\n      if (pref(\"maskTitleToo\")) {\n        const s = safeStr(text).toLowerCase();\n        const kws = parseList(\"privacyKeywords\");\n        if (kws.some(kw => s.includes(kw))) {\n          return orig(\"Notifikasi Pribadi\");\n        }\n      }\n      return orig();\n    });\n    if (ok) { hooked++; log(TAG, \"Hook terpasang NCNotificationShortLookView setPrimaryText:\"); }\n  }\n} catch (e) {}\n\ntry {\n  if (cls(\"NCNotificationShortLookView\")) {\n    const ok = hook(\"NCNotificationShortLookView\", \"setSecondaryText:\", (self, orig, text) => {\n      if (!on || !pref(\"enablePrivacy\") || !isLocked()) return orig();\n      const s = safeStr(text).toLowerCase();\n      const kws = parseList(\"privacyKeywords\");\n      if (kws.length && kws.some(kw => s.includes(kw))) {\n        const maskText = safeStr(pref(\"privacyMaskText\") || \"Pratinjau sensitif disembunyikan · Buka kunci untuk melihat\");\n        if (!pref(\"dryRun\")) return orig(maskText);\n      }\n      return orig();\n    });\n    if (ok) { hooked++; log(TAG, \"Hook terpasang NCNotificationShortLookView setSecondaryText:\"); }\n  }\n} catch (e) {}\n\nlog(TAG, `Siap, ${hooked} hook terpasang`);\n\nonSwitch(enabled => {\n  on = !!enabled;\n  log(TAG, on ? \"diaktifkan\" : \"dijeda\");\n});\n\nonPrefs(() => {\n  log(TAG, \"Pengaturan diperbarui · Penyaring:\", !!pref(\"enableFilter\"), \"Pelindung privasi:\", !!pref(\"enablePrivacy\"), \"Coba-coba:\", !!pref(\"dryRun\"));\n});\n"
+}

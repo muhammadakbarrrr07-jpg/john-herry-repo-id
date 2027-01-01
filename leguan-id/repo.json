@@ -1,0 +1,39 @@
+{
+ "name": "Leguan Praktis (Bahasa Indonesia)",
+ "description": "Source tweak praktis jinsb untuk iOS 27, diterjemahkan ke Bahasa Indonesia: peredam notifikasi promo & pelindung privasi layar kunci, panel efisiensi di tepi layar, dan pemutar musik di tepi layar.",
+ "packages": [
+  {
+   "id": "com.leguan.jinsb.edgemusic",
+   "name": "Pemutar Musik Tepi Layar · EdgeMusic",
+   "version": "1.2.0",
+   "author": "樂樂觀",
+   "description": "v1.2.0: cover album kini dimuat dengan tiga cara cadangan (MRNowPlaying / SBMediaController / cover HD dari QQ Music & NetEase), dan kotak lirik jadi tampilan multi-baris dengan baris aktif tersorot di tengah (bawaan 5 baris, bisa diganti 3/5/7 baris di pengaturan).",
+   "section": "08 Efisiensi & Gestur",
+   "only": "bar",
+   "file": "packages/com.leguan.jinsb.edgemusic-1.2.0.json",
+   "sha256": "41e5355a1f03590bdba0b11e016be4974cd8d9b0e99e6ba1f8debec6838cab61"
+  },
+  {
+   "id": "com.leguan.jinsb.edgequickpanel",
+   "name": "Panel Efisiensi Tepi Layar · EdgeQuickPanel",
+   "version": "1.2.0",
+   "author": "樂樂觀",
+   "description": "v1.2.0: sekarang bisa membuka app berdasarkan nama (mis. tulis \"WhatsApp\" atau app:QQ) dengan ikon app aslinya, plus baris \"App Terakhir Dipakai\" berikon asli di bagian bawah. Tetap ada layout DIY, sorotan status langsung, 26+ fungsi, dan shortcut:NamaPintasan.",
+   "section": "08 Efisiensi & Gestur",
+   "only": "bar",
+   "file": "packages/com.leguan.jinsb.edgequickpanel-1.2.0.json",
+   "sha256": "dd38745d1277ecc1a9075f6863f9cfc17562aa5bc6c711646bd1754b4f19d322"
+  },
+  {
+   "id": "com.leguan.jinsb.notifshield",
+   "name": "Peredam Notifikasi & Pelindung Privasi · NotifShield",
+   "version": "1.0.0",
+   "author": "樂樂觀",
+   "description": "Menyenyapkan notifikasi promo berdasarkan kata kunci/app secara lokal, dan menyembunyikan pratinjau notifikasi sensitif (kode OTP/info keuangan) di layar kunci. Ada mode coba-coba yang hanya mencatat log. Tanpa internet sama sekali.",
+   "section": "02 Layar Kunci & Notifikasi",
+   "file": "packages/com.leguan.jinsb.notifshield-1.0.0.json",
+   "sha256": "b308d1be1b5038d4aca602310242343cff7673614eab8e26a3eca78276f9e969"
+  }
+ ],
+ "icon": "https://raw.githubusercontent.com/Ryderwe/leguan-jinsb-repo/main/public/icon.png"
+}

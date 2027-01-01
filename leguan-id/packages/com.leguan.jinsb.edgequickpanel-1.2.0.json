@@ -1,0 +1,212 @@
+{
+ "id": "com.leguan.jinsb.edgequickpanel",
+ "name": "Panel Efisiensi Tepi Layar · EdgeQuickPanel",
+ "version": "1.2.0",
+ "author": "樂樂觀",
+ "description": "v1.2.0: sekarang bisa membuka app berdasarkan nama (mis. tulis \"WhatsApp\" atau app:QQ) dengan ikon app aslinya, plus baris \"App Terakhir Dipakai\" berikon asli di bagian bawah. Tetap ada layout DIY, sorotan status langsung, 26+ fungsi, dan shortcut:NamaPintasan.",
+ "section": "08 Efisiensi & Gestur",
+ "only": "bar",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "── Tombol & Tampilan ──"
+  },
+  {
+   "key": "side",
+   "title": "Tombol nempel di sisi",
+   "kind": "choice",
+   "options": [
+    "Kanan",
+    "Kiri"
+   ],
+   "default": "Kanan"
+  },
+  {
+   "key": "showHandle",
+   "title": "Tampilkan tombol (kalau mati, hanya area sentuh transparan)",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "shrink",
+   "title": "Menyusut ke tepi setelah 5 detik tidak disentuh",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "haptics",
+   "title": "Getaran saat disentuh",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "opacity",
+   "title": "Transparansi tombol",
+   "kind": "slider",
+   "min": 0.2,
+   "max": 1.0,
+   "step": 0.05,
+   "default": 0.85
+  },
+  {
+   "kind": "note",
+   "title": "── Baris App Terakhir Dipakai ──"
+  },
+  {
+   "key": "showRecents",
+   "title": "Tampilkan \"App Terakhir Dipakai\" di bagian bawah",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "recentCount",
+   "title": "Jumlah app terakhir yang ditampilkan",
+   "kind": "slider",
+   "min": 3,
+   "max": 6,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "kind": "note",
+   "title": "── Layout DIY ──"
+  },
+  {
+   "key": "panelTitle",
+   "title": "Judul panel (kosongkan untuk menyembunyikan)",
+   "kind": "text",
+   "default": "Panel Cepat"
+  },
+  {
+   "key": "columns",
+   "title": "Jumlah tombol per baris",
+   "kind": "choice",
+   "options": [
+    "3",
+    "4",
+    "5"
+   ],
+   "default": "4"
+  },
+  {
+   "key": "panelWidth",
+   "title": "Lebar panel",
+   "kind": "slider",
+   "min": 220,
+   "max": 350,
+   "step": 10,
+   "default": 290
+  },
+  {
+   "key": "tileHeight",
+   "title": "Tinggi tombol",
+   "kind": "slider",
+   "min": 46,
+   "max": 72,
+   "step": 2,
+   "default": 58
+  },
+  {
+   "key": "cornerRadius",
+   "title": "Kelengkungan sudut panel",
+   "kind": "slider",
+   "min": 14,
+   "max": 34,
+   "step": 2,
+   "default": 24
+  },
+  {
+   "key": "accentColor",
+   "title": "Warna sorotan saat aktif",
+   "kind": "choice",
+   "options": [
+    "Biru",
+    "Ungu",
+    "Hijau",
+    "Oranye",
+    "Merah Muda",
+    "Toska"
+   ],
+   "default": "Biru"
+  },
+  {
+   "key": "customOrder",
+   "title": "Urutan tombol DIY (ID dipisah koma, kosongkan untuk bawaan)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "kind": "note",
+   "title": "ID yang tersedia: sakelar dark/lowpower/flash/rotate/dnd/airplane/wifi/bt/silent/awake · aksi killbg/shot/cc/nc/switcher/lock/spotlight/siri/power/volup/voldown/briup/bridown/play/next/prev · custom q1/q2/q3/q4/q5"
+  },
+  {
+   "kind": "note",
+   "title": "── 5 Tombol Custom / Buka App Pakai Nama / Pintasan ──"
+  },
+  {
+   "key": "q1Label",
+   "title": "Nama tombol q1 (kosongkan = pakai nama app)",
+   "kind": "text",
+   "default": "Pengaturan"
+  },
+  {
+   "key": "q1Target",
+   "title": "Tujuan tombol q1",
+   "kind": "text",
+   "default": "com.apple.Preferences"
+  },
+  {
+   "key": "q2Label",
+   "title": "Nama tombol q2 (kosongkan = pakai nama app)",
+   "kind": "text",
+   "default": "Kamera"
+  },
+  {
+   "key": "q2Target",
+   "title": "Tujuan tombol q2",
+   "kind": "text",
+   "default": "com.apple.camera"
+  },
+  {
+   "key": "q3Label",
+   "title": "Nama tombol q3 (kosongkan = pakai nama app)",
+   "kind": "text",
+   "default": "Pintasan"
+  },
+  {
+   "key": "q3Target",
+   "title": "Tujuan tombol q3",
+   "kind": "text",
+   "default": "shortcuts://"
+  },
+  {
+   "key": "q4Label",
+   "title": "Nama tombol q4",
+   "kind": "text",
+   "default": "Contoh Pintasan"
+  },
+  {
+   "key": "q4Target",
+   "title": "Tujuan tombol q4 (isi shortcut:NamaPintasan)",
+   "kind": "text",
+   "default": "shortcut:Catatan Baru"
+  },
+  {
+   "key": "q5Label",
+   "title": "Nama tombol q5 (kosongkan = pakai nama app)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "q5Target",
+   "title": "Tujuan tombol q5 (isi WhatsApp/app:QQ/Bundle ID)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "kind": "note",
+   "title": "Cara mengisi tujuan: ① WhatsApp atau app:QQ (dicocokkan otomatis dengan app terpasang dan ikon aslinya ditampilkan) ② com.xxx.xxx (buka pakai Bundle ID, ikon asli ditampilkan) ③ shortcut:NamaPintasan (jalankan Pintasan sekali ketuk) ④ https:// atau app:// (buka tautan). Setelah update tweak, tutup jinsb sepenuhnya, buka lagi, lalu tekan Inject."
+  }
+ ],
+ "script": "// EdgeQuickPanel v1.2.0 for jinsb (iOS 27)\n// DIY frosted-glass edge handle & quick control panel in SpringBoard.\n// Features: custom grid layout (columns/width/tileHeight/radius/accent/order),\n// live toggle highlight state, 26+ built-in actions, direct Shortcuts runner (`shortcut:Name`),\n// smart App launching by display name or Bundle ID with real cached App icons,\n// and a bottom \"Recent Apps\" quick icon dock (respecting Face ID hidden apps).\n// Zero ObjC blocks (uses SBFloatingDockController target/action + UIView beginAnimations).\n\nconst TAG = \"[EdgeQuickPanel]\";\nconst VERSION = \"1.2.0\";\nconst TARGET = \"SBFloatingDockController\";\nconst ACTION = \"handlePresentFloatingDockHoverGesture:\";\nconst PREFIX = \"eqp.\";\nconst HANDLE_W = 54, HANDLE_H = 38, OFF_X = 22, NUB_X = 16;\nconst TAG_BASE = 7100;\n\nconst make = name => cls(name).alloc();\nconst color = name => cls(\"UIColor\").call(name);\nconst sb = () => cls(\"UIApplication\").sharedApplication();\nconst has = (obj, sel) => { try { return !!obj && !!obj.call(\"respondsToSelector:\", sel); } catch (e) { return false; } };\nconst send = (obj, sel, ...args) => { try { return has(obj, sel) ? obj.call(sel, ...args) : null; } catch (e) { return null; } };\nconst shared = (name, acc) => {\n  const c = cls(name);\n  return has(c, acc || \"sharedInstance\") ? send(c, acc || \"sharedInstance\") : null;\n};\nconst clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);\nconst isRight = () => pref(\"side\") !== \"Kiri\";\n\nfunction onScene(accessor) {\n  const app = sb();\n  const scene = send(app, \"activeDisplayWindowScene\") || send(app, \"embeddedDisplayWindowScene\");\n  return has(scene, accessor) ? send(scene, accessor) : null;\n}\n\nfunction animate(seconds, change) {\n  const v = cls(\"UIView\");\n  v.call(\"beginAnimations:context:\", null, null);\n  try {\n    v.setAnimationDuration_(seconds);\n    v.setAnimationCurve_(2);\n    v.setAnimationBeginsFromCurrentState_(true);\n    change();\n  } finally {\n    v.call(\"commitAnimations\");\n  }\n}\n\nlet on = true, locked = false, landscape = false, isOpen = false, nubbed = false;\nlet W = 0, H = 0, handleY = 0, idleId = 0, dragStartY = 0;\nlet panelW = 290, panelH = 320;\nlet ui = null, state = null;\nconst kept = {};\nconst buttons = [];\n\n// ---- Installed apps & icon cache ----\nlet appCache = null;\nlet appCount = -1;\nlet hiddenIds = [];\nconst iconCache = new Map();\n\nfunction readHiddenIds() {\n  try {\n    const k = cls(\"APApplication\");\n    if (!k) { hiddenIds = []; return; }\n    const found = send(k, \"hiddenAppBundleIdentifiers\");\n    const arr = Array.isArray(found) ? found : (found && has(found, \"allObjects\") ? found.allObjects() : []);\n    hiddenIds = Array.isArray(arr) ? arr.map(String) : [];\n  } catch (e) {\n    hiddenIds = [];\n  }\n}\n\nfunction ensureAppsLoaded() {\n  try {\n    const ctrl = shared(\"SBApplicationController\");\n    if (!ctrl) return [];\n    const cnt = Number(send(ctrl, \"valueForKeyPath:\", \"allInstalledApplications.@count\")) || 0;\n    if (appCache && cnt === appCount) return appCache;\n    const ids = send(ctrl, \"valueForKeyPath:\", \"allInstalledApplications.bundleIdentifier\");\n    const names = send(ctrl, \"valueForKeyPath:\", \"allInstalledApplications.displayName\");\n    const off = send(ctrl, \"valueForKeyPath:\", \"allInstalledApplications.hasHiddenTag\");\n    if (!Array.isArray(ids) || !Array.isArray(names) || ids.length !== names.length) return appCache || [];\n    appCache = ids.map((id, i) => ({\n      id: typeof id === \"string\" ? id : \"\",\n      name: typeof names[i] === \"string\" ? names[i] : \"\",\n      hiddenTag: Array.isArray(off) ? !!off[i] : false,\n    })).filter(a => a.id && a.name && !a.hiddenTag);\n    appCount = cnt;\n    return appCache;\n  } catch (e) {\n    return appCache || [];\n  }\n}\n\nfunction appIconFor(bundleId) {\n  if (!bundleId) return null;\n  if (iconCache.has(bundleId)) return iconCache.get(bundleId);\n  try {\n    const img = cls(\"UIImage\").call(\"_applicationIconImageForBundleIdentifier:format:scale:\", bundleId, 2, device.scale || 3);\n    if (img) iconCache.set(bundleId, img);\n    return img || null;\n  } catch (e) {\n    return null;\n  }\n}\n\nfunction findAppByQuery(query) {\n  const q = String(query || \"\").trim();\n  if (!q) return null;\n  const list = ensureAppsLoaded();\n  if (!list.length) return null;\n  const ql = q.toLowerCase();\n\n  // Exact bundle ID match\n  let hit = list.find(a => a.id.toLowerCase() === ql);\n  if (hit) return hit;\n  // Exact display name match\n  hit = list.find(a => a.name.toLowerCase() === ql);\n  if (hit) return hit;\n  // Prefix match\n  hit = list.find(a => a.name.toLowerCase().startsWith(ql));\n  if (hit) return hit;\n  // Substring match\n  hit = list.find(a => a.name.toLowerCase().includes(ql));\n  return hit || null;\n}\n\nfunction getRecentApps(limit) {\n  try {\n    readHiddenIds();\n    const list = ensureAppsLoaded();\n    const byId = new Map(list.map(a => [a.id, a]));\n    const switcher = shared(\"SBMainSwitcherControllerCoordinator\");\n    let layouts = send(switcher, \"recentAppLayouts\");\n    if (!Array.isArray(layouts)) {\n      if (layouts && has(layouts, \"count\")) {\n        const tmp = [];\n        for (let i = 0, n = layouts.count(); i < n; i++) tmp.push(layouts.call(\"objectAtIndex:\", i));\n        layouts = tmp;\n      } else {\n        layouts = [];\n      }\n    }\n    const found = [];\n    const seen = new Set();\n    for (const layout of layouts) {\n      if (found.length >= limit) break;\n      const items = send(layout, \"allItems\");\n      if (!items) continue;\n      let arr = Array.isArray(items) ? items : [];\n      if (!Array.isArray(items) && has(items, \"count\")) {\n        for (let i = 0, n = items.count(); i < n; i++) arr.push(items.call(\"objectAtIndex:\", i));\n      }\n      const item = arr.find(it => has(it, \"bundleIdentifier\"));\n      if (!item) continue;\n      const bid = String(send(item, \"bundleIdentifier\") || \"\");\n      if (!bid || seen.has(bid) || hiddenIds.includes(bid)) continue;\n      seen.add(bid);\n      const info = byId.get(bid);\n      if (info) found.push(info);\n    }\n    return found;\n  } catch (e) {\n    return [];\n  }\n}\n\nfunction resolveTarget(raw) {\n  const target = String(raw || \"\").trim();\n  if (!target) return { kind: \"empty\" };\n  const lower = target.toLowerCase();\n\n  // Shortcut: `shortcut:Nama` or `shortcuts:Nama`\n  if (lower.startsWith(\"shortcut:\") || lower.startsWith(\"shortcuts:\")) {\n    const colon = target.indexOf(\":\");\n    const name = target.slice(colon + 1).trim();\n    return { kind: \"shortcut\", name, url: name ? \"shortcuts://run-shortcut?name=\" + encodeURIComponent(name) : \"shortcuts://\" };\n  }\n\n  // URL scheme or web URL\n  if (target.includes(\"://\")) {\n    return { kind: \"url\", url: target };\n  }\n\n  // Explicit `app:WhatsApp` prefix\n  if (lower.startsWith(\"app:\")) {\n    const q = target.slice(4).trim();\n    const hit = findAppByQuery(q);\n    if (hit) return { kind: \"app\", bundleId: hit.id, name: hit.name };\n    return { kind: \"app\", bundleId: q, name: q };\n  }\n\n  // Looks like a Bundle ID (contains dot and ASCII only)\n  if (/^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$/.test(target)) {\n    const hit = findAppByQuery(target);\n    return { kind: \"app\", bundleId: target, name: hit ? hit.name : \"\" };\n  }\n\n  // Otherwise treat as App display name lookup (e.g. WhatsApp / QQ / Shopee)\n  const hit = findAppByQuery(target);\n  if (hit) return { kind: \"app\", bundleId: hit.id, name: hit.name };\n\n  return { kind: \"unknown\", raw: target };\n}\n\nfunction launchApp(bundleId) {\n  if (!bundleId) return;\n  send(sb(), \"launchApplicationWithIdentifier:suspended:\", bundleId, false);\n}\n\nfunction openTarget(raw) {\n  const res = resolveTarget(raw);\n  if (res.kind === \"shortcut\") {\n    log(TAG, \"Menjalankan Pintasan:\", res.name || \"(daftar)\");\n    const url = cls(\"NSURL\").call(\"URLWithString:\", res.url);\n    if (url) send(sb(), \"openURL:options:completionHandler:\", url, {}, null);\n  } else if (res.kind === \"url\") {\n    const url = cls(\"NSURL\").call(\"URLWithString:\", res.url);\n    if (url) send(sb(), \"openURL:options:completionHandler:\", url, {}, null);\n  } else if (res.kind === \"app\") {\n    log(TAG, \"Membuka app:\", res.name || res.bundleId);\n    launchApp(res.bundleId);\n  } else if (res.kind === \"unknown\") {\n    log(TAG, \"App/tautan tidak ditemukan:\", res.raw);\n  }\n}\n\nfunction accentUIColor() {\n  const map = {\n    Biru: \"systemBlueColor\",\n    Ungu: \"systemPurpleColor\",\n    Hijau: \"systemGreenColor\",\n    Oranye: \"systemOrangeColor\",\n    \"Merah Muda\": \"systemPinkColor\",\n    Toska: \"systemTealColor\",\n  };\n  return color(map[String(pref(\"accentColor\") || \"Biru\")] || \"systemBlueColor\");\n}\n\nfunction tick() {\n  if (pref(\"haptics\") && ui && ui.haptic) {\n    try { ui.haptic.impactOccurred(); } catch (e) {}\n  }\n}\n\n// ---- System toggles & actions ----\nfunction toggleDarkMode() {\n  const c = cls(\"UISUserInterfaceStyleMode\");\n  if (!c) return;\n  const mode = kept.style = kept.style || c.call(\"alloc\").call(\"initWithDelegate:\", null);\n  const dark = cls(\"UIScreen\").mainScreen().traitCollection().userInterfaceStyle() === 2;\n  send(mode, \"setModeValue:\", dark ? 1 : 2);\n}\nconst isDark = () => { try { return cls(\"UIScreen\").mainScreen().traitCollection().userInterfaceStyle() === 2; } catch (e) { return false; } };\n\nfunction toggleLowPower() {\n  const p = shared(\"_PMLowPowerMode\");\n  if (p) send(p, \"setPowerMode:fromSource:\", p.getPowerMode() ? 0 : 1, \"Settings\");\n}\nconst isLowPower = () => { try { const p = shared(\"_PMLowPowerMode\"); return !!(p && p.getPowerMode()); } catch (e) { return false; } };\n\nfunction toggleFlashlight() {\n  const light = shared(\"SBUIFlashlightController\");\n  if (!has(light, \"setLevel:\")) return;\n  if (light.level() > 0) {\n    light.call(\"setLevel:\", 0);\n    send(light, \"coolDown\");\n  } else {\n    send(light, \"warmUp\");\n    const lvl = Math.min(4, Math.max(1, Number(send(light, \"_loadFlashlightLevel\")) || 2));\n    light.call(\"setLevel:\", lvl);\n  }\n}\nconst isFlashOn = () => { try { const l = shared(\"SBUIFlashlightController\"); return !!(l && l.level() > 0); } catch (e) { return false; } };\n\nfunction toggleRotationLock() {\n  const lock = shared(\"SBOrientationLockManager\");\n  if (lock) lock.isUserLocked() ? lock.unlock() : lock.call(\"lock\");\n}\nconst isRotateLocked = () => { try { const l = shared(\"SBOrientationLockManager\"); return !!(l && l.isUserLocked()); } catch (e) { return false; } };\n\nfunction getDNDService() {\n  const c = cls(\"DNDModeAssertionService\");\n  if (!c) return null;\n  return kept.dnd = kept.dnd || c.call(\"serviceForClientIdentifier:\", \"com.apple.donotdisturb.control-center.module\");\n}\nfunction toggleDND() {\n  const dnd = getDNDService(), details = cls(\"DNDModeAssertionDetails\");\n  if (!dnd || !details) return;\n  if (send(dnd, \"activeModeAssertionWithError:\", 0)) {\n    send(dnd, \"invalidateAllActiveModeAssertionsWithError:\", 0);\n    return;\n  }\n  const d = send(details, \"userRequestedAssertionDetailsWithIdentifier:modeIdentifier:lifetime:\",\n    \"com.apple.control-center.manual-toggle\", \"com.apple.donotdisturb.mode.default\", null);\n  send(dnd, \"takeModeAssertionWithDetails:error:\", d, 0);\n}\nconst isDNDOn = () => { try { const d = getDNDService(); return !!(d && send(d, \"activeModeAssertionWithError:\", 0)); } catch (e) { return false; } };\n\nfunction toggleAirplane() {\n  const a = send(sb(), \"airplaneModeController\");\n  if (a) send(a, \"setInAirplaneMode:\", !a.isInAirplaneMode());\n}\nconst isAirplaneOn = () => { try { const a = send(sb(), \"airplaneModeController\"); return !!(a && a.isInAirplaneMode()); } catch (e) { return false; } };\n\nfunction toggleWiFi() {\n  const w = send(sb(), \"wifiManager\");\n  if (w) send(w, \"setWiFiEnabled:\", !w.wiFiEnabled());\n}\nconst isWiFiOn = () => { try { const w = send(sb(), \"wifiManager\"); return !!(w && w.wiFiEnabled()); } catch (e) { return false; } };\n\nfunction toggleBT() {\n  const b = shared(\"BluetoothManager\");\n  if (b) send(b, \"setEnabled:\", !b.enabled());\n}\nconst isBTOn = () => { try { const b = shared(\"BluetoothManager\"); return !!(b && b.enabled()); } catch (e) { return false; } };\n\nfunction toggleSilent() {\n  const ringer = send(sb(), \"ringerControl\");\n  if (!ringer) return;\n  const muted = !!Number(send(ringer, \"valueForKey:\", \"_ringerMuted\"));\n  send(ringer, \"setRingerMuted:withFeedback:reason:clientType:\", !muted, true, \"EdgeQuickPanel\", 1);\n}\nconst isSilentOn = () => { try { const r = send(sb(), \"ringerControl\"); return !!(r && Number(send(r, \"valueForKey:\", \"_ringerMuted\"))); } catch (e) { return false; } };\n\nfunction toggleAwake() {\n  if (kept.awake) {\n    send(kept.awake, \"invalidate\");\n    kept.awake = null;\n    return;\n  }\n  const coord = send(sb(), \"idleTimerGlobalCoordinator\");\n  kept.awake = send(coord, \"acquireIdleTimerDisableAssertionForReason:\", \"EdgeQuickPanel\");\n  if (kept.awake) whenGone(kept.awake, \"invalidate\", 0);\n}\nconst isAwakeOn = () => !!kept.awake;\n\nfunction stepVolume(up) { send(send(sb(), \"volumeControl\"), \"changeVolumeByDelta:\", (up ? 1 : -1) / 16); }\nfunction stepBrightness(step) {\n  const c = cls(\"BrightnessSystemClient\");\n  if (!c) return;\n  const level = clamp(cls(\"UIScreen\").mainScreen().brightness() + step, 0, 1);\n  send(kept.brightness = kept.brightness || c.new(), \"setProperty:forKey:\", level, \"DisplayBrightness\");\n}\n\nfunction closeBackgroundApps() {\n  const switcher = shared(\"SBMainSwitcherControllerCoordinator\");\n  const list = send(switcher, \"recentAppLayouts\");\n  const media = shared(\"SBMediaController\");\n  const playing = send(media, \"nowPlayingApplication\");\n  const keepId = playing ? playing.bundleIdentifier() : null;\n  const each = (a, f) => {\n    if (Array.isArray(a)) a.forEach(f);\n    else if (a && has(a, \"count\")) for (let i = 0, n = a.count(); i < n; i++) f(a.call(\"objectAtIndex:\", i));\n  };\n  const ids = new Set();\n  each(list, layout => each(send(layout, \"allItems\"), item => {\n    const id = send(item, \"bundleIdentifier\");\n    if (id && id !== keepId) ids.add(id);\n  }));\n  ids.forEach(id => send(switcher, \"_deleteAppLayoutsMatchingBundleIdentifier:\", id));\n  log(TAG, `${ids.size} app latar belakang dibersihkan`);\n}\n\nfunction openControlCenter() {\n  const cc = onScene(\"controlCenterController\");\n  if (!cc) return;\n  if (send(cc, \"isPresented\")) send(cc, \"dismissAnimated:\", true);\n  else send(cc, \"presentAnimated:\", true);\n}\n\nfunction openNotificationCenter() {\n  send(shared(\"SBCoverSheetPresentationManager\", \"sharedInstanceForMainDisplay\"),\n    \"setCoverSheetPresented:animated:withCompletion:\", true, true, null);\n}\n\nfunction activateSiri() {\n  const c = cls(\"SiriSimpleActivationSource\");\n  if (!c) return;\n  const source = c.new();\n  after(0.4, () => send(source, \"activateFromSource:\", 1));\n}\n\nconst REGISTRY = {\n  dark:      { title: \"Mode Gelap\", icon: \"moon.fill\", fn: toggleDarkMode, active: isDark, keepOpen: true },\n  lowpower:  { title: \"Hemat Baterai\", icon: \"battery.25percent\", fn: toggleLowPower, active: isLowPower, keepOpen: true },\n  flash:     { title: \"Senter\", icon: \"flashlight.on.fill\", fn: toggleFlashlight, active: isFlashOn, keepOpen: true },\n  rotate:    { title: \"Kunci Rotasi\", icon: \"lock.rotation\", fn: toggleRotationLock, active: isRotateLocked, keepOpen: true },\n  dnd:       { title: \"Fokus\", icon: \"moon.zzz.fill\", fn: toggleDND, active: isDNDOn, keepOpen: true },\n  airplane:  { title: \"Mode Pesawat\", icon: \"airplane\", fn: toggleAirplane, active: isAirplaneOn, keepOpen: true },\n  wifi:      { title: \"Wi-Fi\", icon: \"wifi\", fn: toggleWiFi, active: isWiFiOn, keepOpen: true },\n  bt:        { title: \"Bluetooth\", icon: \"dot.radiowaves.left.and.right\", fn: toggleBT, active: isBTOn, keepOpen: true },\n  silent:    { title: \"Senyap\", icon: \"bell.slash.fill\", fn: toggleSilent, active: isSilentOn, keepOpen: true },\n  awake:     { title: \"Layar Nyala\", icon: \"sun.max.trianglebadge.exclamationmark.fill\", fn: toggleAwake, active: isAwakeOn, keepOpen: true },\n\n  killbg:    { title: \"Bersihkan App\", icon: \"xmark.square.fill\", fn: closeBackgroundApps },\n  shot:      { title: \"Screenshot\", icon: \"camera.viewfinder\", fn: () => after(0.28, () => send(sb(), \"takeScreenshot\")) },\n  cc:        { title: \"Pusat Kontrol\", icon: \"switch.2\", fn: openControlCenter },\n  nc:        { title: \"Notifikasi\", icon: \"bell.badge.fill\", fn: openNotificationCenter },\n  switcher:  { title: \"App Terakhir\", icon: \"square.on.square\", fn: () => send(onScene(\"switcherController\"), \"toggleMainSwitcherWithSource:animated:\", 1, true) },\n  lock:      { title: \"Kunci Layar\", icon: \"lock.fill\", fn: () => send(sb(), \"_simulateLockButtonPress\") },\n  spotlight: { title: \"Pencarian\", icon: \"magnifyingglass\", fn: () => send(sb(), \"_toggleSearch\") },\n  siri:      { title: \"Siri\", icon: \"waveform.circle.fill\", fn: activateSiri },\n  power:     { title: \"Matikan Daya\", icon: \"power\", fn: () => send(shared(\"SBMainWorkspace\"), \"presentPowerDownTransientOverlay\") },\n\n  volup:     { title: \"Volume +\", icon: \"speaker.plus.fill\", fn: () => stepVolume(true), keepOpen: true },\n  voldown:   { title: \"Volume −\", icon: \"speaker.minus.fill\", fn: () => stepVolume(false), keepOpen: true },\n  briup:     { title: \"Terang +\", icon: \"sun.max.fill\", fn: () => stepBrightness(1 / 12), keepOpen: true },\n  bridown:   { title: \"Terang −\", icon: \"sun.min.fill\", fn: () => stepBrightness(-1 / 12), keepOpen: true },\n  play:      { title: \"Putar/Jeda\", icon: \"playpause.fill\", fn: () => send(shared(\"SBMediaController\"), \"togglePlayPauseForEventSource:\", 0), keepOpen: true },\n  next:      { title: \"Lagu Berikutnya\", icon: \"forward.fill\", fn: () => send(shared(\"SBMediaController\"), \"changeTrack:eventSource:\", 1, 0), keepOpen: true },\n  prev:      { title: \"Lagu Sebelumnya\", icon: \"backward.fill\", fn: () => send(shared(\"SBMediaController\"), \"changeTrack:eventSource:\", -1, 0), keepOpen: true },\n\n  q1: { custom: true, labelKey: \"q1Label\", targetKey: \"q1Target\", fallback: \"Pengaturan\", icon: \"gearshape.fill\" },\n  q2: { custom: true, labelKey: \"q2Label\", targetKey: \"q2Target\", fallback: \"Kamera\", icon: \"camera.fill\" },\n  q3: { custom: true, labelKey: \"q3Label\", targetKey: \"q3Target\", fallback: \"Pintasan\", icon: \"bolt.fill\" },\n  q4: { custom: true, labelKey: \"q4Label\", targetKey: \"q4Target\", fallback: \"Pintasan 4\", icon: \"sparkles\" },\n  q5: { custom: true, labelKey: \"q5Label\", targetKey: \"q5Target\", fallback: \"App 5\", icon: \"app.badge.fill\" },\n};\n\nconst DEFAULT_ORDER = [\n  \"wifi\", \"bt\", \"dark\", \"lowpower\",\n  \"flash\", \"rotate\", \"dnd\", \"silent\",\n  \"airplane\", \"awake\", \"killbg\", \"shot\",\n  \"volup\", \"voldown\", \"briup\", \"bridown\",\n  \"play\", \"next\", \"cc\", \"lock\",\n  \"q1\", \"q2\", \"q3\", \"q4\", \"q5\",\n];\n\nfunction resolveItemList() {\n  const raw = String(pref(\"customOrder\") || \"\").trim();\n  const ids = raw\n    ? raw.split(/[,，\\s;；]+/).map(s => s.trim().toLowerCase()).filter(id => REGISTRY[id])\n    : DEFAULT_ORDER;\n\n  const list = [];\n  for (const id of ids) {\n    const def = REGISTRY[id];\n    if (!def) continue;\n    if (def.custom) {\n      const target = String(pref(def.targetKey) || \"\").trim();\n      const label = String(pref(def.labelKey) || \"\").trim();\n      if (!target && !label) continue;\n      const res = resolveTarget(target);\n      const appImg = res.kind === \"app\" ? appIconFor(res.bundleId) : null;\n      const displayTitle = label || (res.kind === \"app\" && res.name ? res.name : (res.kind === \"shortcut\" && res.name ? res.name : def.fallback));\n      list.push({\n        id,\n        title: displayTitle,\n        icon: res.kind === \"shortcut\" ? \"bolt.circle.fill\" : def.icon,\n        appImage: appImg,\n        targetKey: def.targetKey,\n      });\n    } else {\n      list.push({ id, ...def });\n    }\n  }\n  return list.length ? list : DEFAULT_ORDER.filter(id => !REGISTRY[id].custom).map(id => ({ id, ...REGISTRY[id] }));\n}\n\nfunction makeLabel(text, size, weight, tint, frame) {\n  const l = make(\"UILabel\").initWithFrame_(frame);\n  l.setText_(text);\n  l.setFont_(cls(\"UIFont\").call(\"systemFontOfSize:weight:\", size, weight));\n  l.setTextColor_(tint);\n  l.setTextAlignment_(1);\n  return l;\n}\n\nfunction addGesture(kind, name, view) {\n  const g = make(kind).call(\"initWithTarget:action:\", ui.target, ACTION);\n  g.setName_(PREFIX + name);\n  view.addGestureRecognizer_(g);\n  return g;\n}\n\nfunction refreshActiveColors() {\n  const accent = accentUIColor();\n  const normalBg = color(\"tertiarySystemFillColor\");\n  const normalFg = color(\"labelColor\");\n  const white = color(\"whiteColor\");\n\n  for (const b of buttons) {\n    if (b.isRecent) continue;\n    const active = b.item.active ? !!b.item.active() : false;\n    b.view.setBackgroundColor_(active ? accent : normalBg);\n    if (b.img && !b.item.appImage) b.img.setTintColor_(active ? white : normalFg);\n    if (b.lbl) b.lbl.setTextColor_(active ? white : normalFg);\n  }\n}\n\nfunction clearPanelChrome() {\n  buttons.forEach(b => b.view.removeFromSuperview());\n  buttons.length = 0;\n  if (ui.titleLabel) { ui.titleLabel.removeFromSuperview(); ui.titleLabel = null; }\n  if (ui.recentSep) { ui.recentSep.removeFromSuperview(); ui.recentSep = null; }\n  if (ui.recentTitle) { ui.recentTitle.removeFromSuperview(); ui.recentTitle = null; }\n}\n\nfunction buildPanelButtons() {\n  clearPanelChrome();\n\n  const cols = clamp(Number(pref(\"columns\")) || 4, 3, 5);\n  panelW = clamp(Number(pref(\"panelWidth\")) || 290, 220, Math.min(350, W - 28));\n  const th = clamp(Number(pref(\"tileHeight\")) || 58, 46, 72);\n  const radius = clamp(Number(pref(\"cornerRadius\")) || 24, 14, 34);\n  const pad = 12, gap = 8;\n  const titleText = String(pref(\"panelTitle\") || \"\").trim();\n  const topY = titleText ? 36 : pad;\n\n  const items = resolveItemList();\n  const rows = Math.ceil(items.length / cols);\n  let curY = topY + rows * th + (rows - 1) * gap;\n\n  const showRecents = pref(\"showRecents\") !== false;\n  const recentLimit = clamp(Number(pref(\"recentCount\")) || 4, 3, 6);\n  const recents = showRecents ? getRecentApps(recentLimit) : [];\n  const recentSectionH = recents.length ? 86 : 0;\n\n  panelH = curY + recentSectionH + pad;\n  ui.card.layer().setCornerRadius_(radius);\n\n  if (titleText) {\n    ui.titleLabel = makeLabel(titleText, 13, 0.5, color(\"secondaryLabelColor\"), [0, 10, panelW, 18]);\n    ui.content.addSubview_(ui.titleLabel);\n  }\n\n  const tw = (panelW - pad * 2 - gap * (cols - 1)) / cols;\n  const iconSize = th >= 56 ? 20 : 17;\n  const fontSize = cols >= 5 ? 9.5 : 10.5;\n\n  for (let i = 0; i < items.length; i++) {\n    const r = Math.floor(i / cols), c = i % cols;\n    const x = pad + c * (tw + gap), y = topY + r * (th + gap);\n    const frame = [x, y, tw, th];\n    const item = items[i];\n\n    const tile = make(\"UIView\").initWithFrame_(frame);\n    tile.setBackgroundColor_(color(\"tertiarySystemFillColor\"));\n    tile.layer().setCornerRadius_(Math.min(16, radius - 6));\n    tile.setTag_(TAG_BASE + i);\n\n    let img;\n    if (item.appImage) {\n      const appSz = Math.min(28, th - 26);\n      img = make(\"UIImageView\").initWithImage_(item.appImage);\n      img.setContentMode_(1);\n      img.setClipsToBounds_(true);\n      img.layer().setCornerRadius_(Math.round(appSz * 0.24));\n      img.setFrame_([(tw - appSz) / 2, Math.max(5, Math.round((th - 20 - appSz) / 2)), appSz, appSz]);\n    } else {\n      img = make(\"UIImageView\").initWithImage_(cls(\"UIImage\").call(\"systemImageNamed:\", item.icon));\n      img.setTintColor_(color(\"labelColor\"));\n      img.setContentMode_(1);\n      img.setFrame_([(tw - iconSize) / 2, Math.round(th * 0.16), iconSize, iconSize]);\n    }\n    tile.addSubview_(img);\n\n    const lbl = makeLabel(item.title, fontSize, 0.25, color(\"labelColor\"), [2, th - 20, tw - 4, 15]);\n    tile.addSubview_(lbl);\n\n    addGesture(\"UITapGestureRecognizer\", \"btn.\" + i, tile);\n    ui.content.addSubview_(tile);\n    buttons.push({ idx: i, view: tile, img, lbl, item, isRecent: false });\n  }\n\n  // ---- Bottom Recent Apps icon bar ----\n  if (recents.length) {\n    ui.recentSep = make(\"UIView\").initWithFrame_([pad, curY + 10, panelW - pad * 2, 0.5]);\n    ui.recentSep.setBackgroundColor_(color(\"separatorColor\"));\n    ui.content.addSubview_(ui.recentSep);\n\n    ui.recentTitle = makeLabel(\"Terakhir Dipakai\", 10.5, 0.4, color(\"secondaryLabelColor\"), [pad, curY + 15, panelW - pad * 2, 14]);\n    ui.recentTitle.setTextAlignment_(0);\n    ui.content.addSubview_(ui.recentTitle);\n\n    const slotW = (panelW - pad * 2) / recents.length;\n    const ico = recents.length >= 6 ? 34 : (recents.length === 5 ? 38 : 42);\n    const barY = curY + 32;\n\n    for (let j = 0; j < recents.length; j++) {\n      const a = recents[j];\n      const idx = items.length + j;\n      const sx = pad + j * slotW;\n      const holder = make(\"UIView\").initWithFrame_([sx, barY, slotW, 56]);\n      holder.setTag_(TAG_BASE + idx);\n\n      const appImg = appIconFor(a.id);\n      if (appImg) {\n        const iv = make(\"UIImageView\").initWithImage_(appImg);\n        iv.setFrame_([(slotW - ico) / 2, 0, ico, ico]);\n        iv.setContentMode_(1);\n        iv.setClipsToBounds_(true);\n        iv.layer().setCornerRadius_(Math.round(ico * 0.24));\n        holder.addSubview_(iv);\n      }\n\n      const nl = makeLabel(a.name, 9.5, 0.2, color(\"secondaryLabelColor\"), [1, ico + 2, slotW - 2, 13]);\n      holder.addSubview_(nl);\n\n      addGesture(\"UITapGestureRecognizer\", \"btn.\" + idx, holder);\n      ui.content.addSubview_(holder);\n      buttons.push({ idx, view: holder, isRecent: true, item: { bundleId: a.id, name: a.name } });\n    }\n  }\n\n  refreshActiveColors();\n  placePanel();\n}\n\nfunction placeHandle(y) {\n  handleY = clamp(y, 70, H - 70 - HANDLE_H);\n  const out = OFF_X + (nubbed ? NUB_X : 0);\n  ui.handle.setFrame_([isRight() ? W - HANDLE_W + out : -out, handleY, HANDLE_W, HANDLE_H]);\n  ui.icon.setFrame_([isRight() ? 8 : HANDLE_W - 28, 9, 20, 20]);\n  ui.blur.layer().setCornerRadius_(nubbed ? 7 : HANDLE_H / 2);\n}\n\nfunction placePanel() {\n  const px = isRight() ? (W - panelW - 14) : 14;\n  const py = clamp(handleY - panelH / 2 + HANDLE_H / 2, 54, H - panelH - 44);\n  ui.card.setFrame_([px, py, panelW, panelH]);\n}\n\nfunction applyAlpha() {\n  if (!ui) return;\n  const base = Number(pref(\"opacity\"));\n  ui.handle.setAlpha_(pref(\"showHandle\") ? clamp(isNaN(base) ? 0.85 : base, 0.2, 1) : 0.02);\n}\n\nfunction setNubbed(nub) {\n  if (nubbed === nub || !ui) return;\n  nubbed = nub;\n  animate(0.28, () => placeHandle(handleY));\n}\n\nfunction startIdle() {\n  const id = ++idleId;\n  if (pref(\"shrink\")) {\n    after(5, () => {\n      if (id === idleId && on && !isOpen) setNubbed(true);\n    });\n  }\n}\n\nfunction showPanel() {\n  if (!ui || isOpen) return;\n  isOpen = true;\n  idleId++;\n  nubbed = false;\n  tick();\n  buildPanelButtons();\n  placeHandle(handleY);\n  ui.card.setHidden_(false);\n  ui.shade.setUserInteractionEnabled_(true);\n  ui.card.setAlpha_(0);\n  ui.card.setTransform_([0.92, 0, 0, 0.92, 0, 0]);\n  animate(0.22, () => {\n    ui.shade.setAlpha_(1);\n    ui.card.setAlpha_(1);\n    ui.card.setTransform_([1, 0, 0, 1, 0, 0]);\n    ui.handle.setAlpha_(0);\n  });\n}\n\nfunction hidePanel() {\n  if (!ui || !isOpen) return;\n  isOpen = false;\n  ui.shade.setUserInteractionEnabled_(false);\n  animate(0.2, () => {\n    ui.shade.setAlpha_(0);\n    ui.card.setAlpha_(0);\n    ui.card.setTransform_([0.94, 0, 0, 0.94, 0, 0]);\n    applyAlpha();\n  });\n  after(0.22, () => {\n    if (!isOpen && ui) ui.card.setHidden_(true);\n  });\n  startIdle();\n}\n\nfunction updateVisibility() {\n  if (!ui) return;\n  ui.window.setHidden_(!on || locked || landscape);\n}\n\nfunction build() {\n  const scene = send(sb(), \"windowSceneManager\") && send(sb().windowSceneManager(), \"embeddedDisplayWindowScene\");\n  if (!scene) {\n    after(1.5, () => { if (!ui) build(); });\n    return;\n  }\n  const sz = scene.screen().bounds();\n  W = Math.min(sz[2], sz[3]);\n  H = Math.max(sz[2], sz[3]);\n  state = make(\"NSUserDefaults\").initWithSuiteName_(\"com.leguan.edgequickpanel.jinsb\");\n  handleY = Number(state.objectForKey_(\"handleY\")) || H * 0.42;\n\n  const window = make(\"SBFTouchPassThroughWindow\").call(\"initWithWindowScene:role:debugName:\", scene, null, \"EdgeQuickPanel\");\n  window.setFrame_([0, 0, W, H]);\n  window.setWindowLevel_(1500);\n  window.setBackgroundColor_(color(\"clearColor\"));\n  whenGone(window, \"setHidden:\", 1);\n\n  ui = { window, target: make(TARGET) };\n\n  ui.shade = make(\"UIView\").initWithFrame_([0, 0, W, H]);\n  ui.shade.setBackgroundColor_(color(\"blackColor\").call(\"colorWithAlphaComponent:\", 0.25));\n  ui.shade.setAlpha_(0);\n  ui.shade.setUserInteractionEnabled_(false);\n  window.addSubview_(ui.shade);\n\n  ui.card = make(\"UIVisualEffectView\").initWithEffect_(cls(\"UIBlurEffect\").call(\"effectWithStyle:\", 8));\n  ui.card.setClipsToBounds_(true);\n  ui.card.layer().setCornerRadius_(24);\n  ui.card.setHidden_(true);\n  ui.content = ui.card.contentView();\n  window.addSubview_(ui.card);\n\n  ui.handle = make(\"UIView\").initWithFrame_([0, 0, HANDLE_W, HANDLE_H]);\n  const layer = ui.handle.layer();\n  layer.setShadowOpacity_(0.35);\n  layer.setShadowRadius_(5);\n  layer.setShadowOffset_([0, 0]);\n  ui.blur = make(\"UIVisualEffectView\").initWithEffect_(cls(\"UIBlurEffect\").call(\"effectWithStyle:\", 4));\n  ui.blur.setFrame_([0, 0, HANDLE_W, HANDLE_H]);\n  ui.blur.setUserInteractionEnabled_(false);\n  ui.blur.setClipsToBounds_(true);\n  ui.handle.addSubview_(ui.blur);\n\n  ui.icon = make(\"UIImageView\").initWithImage_(cls(\"UIImage\").call(\"systemImageNamed:\", \"slider.horizontal.3\"));\n  ui.icon.setTintColor_(color(\"labelColor\"));\n  ui.icon.setContentMode_(1);\n  ui.handle.addSubview_(ui.icon);\n  window.addSubview_(ui.handle);\n\n  ui.haptic = make(\"UIImpactFeedbackGenerator\").initWithStyle_(1);\n\n  addGesture(\"UITapGestureRecognizer\", \"tap\", ui.handle);\n  addGesture(\"UIPanGestureRecognizer\", \"pan\", ui.handle);\n  addGesture(\"UITapGestureRecognizer\", \"shade\", ui.shade);\n\n  landscape = Number(send(sb(), \"activeInterfaceOrientation\")) >= 3;\n  try {\n    const lsm = shared(\"SBLockScreenManager\");\n    locked = !!(lsm && has(lsm, \"isUILocked\") && lsm.isUILocked());\n  } catch (e) {}\n\n  placeHandle(handleY);\n  applyAlpha();\n  updateVisibility();\n  startIdle();\n  // Warm installed apps list gently after start\n  after(1.0, () => { try { ensureAppsLoaded(); } catch (e) {} });\n  log(TAG, `v${VERSION} siap · sisi:`, isRight() ? \"Kanan\" : \"Kiri\");\n}\n\nhook(TARGET, ACTION, (self, orig, g) => {\n  const name = g && has(g, \"name\") ? String(g.name() || \"\") : \"\";\n  if (!name.startsWith(PREFIX)) return orig();\n\n  const kind = name.slice(PREFIX.length);\n  if (kind === \"tap\") {\n    if (isOpen) hidePanel();\n    else showPanel();\n    return;\n  }\n  if (kind === \"shade\") {\n    hidePanel();\n    return;\n  }\n  if (kind === \"pan\") {\n    const st = Number(g.state());\n    if (st === 1) {\n      idleId++;\n      if (nubbed) setNubbed(false);\n      dragStartY = handleY;\n    } else if (st === 2) {\n      const tr = g.translationInView_(ui.window);\n      placeHandle(dragStartY + tr[1]);\n    } else if (st === 3 || st === 4) {\n      if (state) state.call(\"setDouble:forKey:\", handleY, \"handleY\");\n      startIdle();\n    }\n    return;\n  }\n  if (kind.startsWith(\"btn.\")) {\n    const idx = Number(kind.slice(4));\n    const entry = buttons.find(b => b.idx === idx);\n    if (entry) {\n      tick();\n      if (entry.isRecent) {\n        hidePanel();\n        after(0.08, () => launchApp(entry.item.bundleId));\n      } else if (entry.item.targetKey) {\n        hidePanel();\n        after(0.08, () => openTarget(pref(entry.item.targetKey)));\n      } else if (entry.item.keepOpen) {\n        if (entry.item.fn) entry.item.fn();\n        after(0.15, () => { if (isOpen) refreshActiveColors(); });\n      } else {\n        hidePanel();\n        after(0.08, () => { if (entry.item.fn) entry.item.fn(); });\n      }\n    }\n    return;\n  }\n});\n\nif (cls(\"SBLockScreenManager\")) {\n  hook(\"SBLockScreenManager\", \"lockUIFromSource:withOptions:\", (self, orig, src, opts) => {\n    locked = true;\n    if (isOpen) hidePanel();\n    updateVisibility();\n    return orig();\n  });\n  hook(\"SBLockScreenManager\", \"_finishUIUnlockFromSource:withOptions:\", (self, orig, src, opts) => {\n    const r = orig();\n    locked = false;\n    updateVisibility();\n    return r;\n  });\n}\n\nonSwitch(enabled => {\n  on = !!enabled;\n  if (!on && isOpen) hidePanel();\n  updateVisibility();\n  log(TAG, on ? \"diaktifkan\" : \"disembunyikan\");\n});\n\nonPrefs(() => {\n  if (!ui) return;\n  placeHandle(handleY);\n  applyAlpha();\n  if (isOpen) buildPanelButtons();\n  if (!pref(\"shrink\") && nubbed) setNubbed(false);\n  else startIdle();\n  log(TAG, \"Pengaturan diperbarui\");\n});\n\nafter(0.3, build);\n"
+}
