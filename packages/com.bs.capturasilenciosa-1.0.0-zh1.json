@@ -1,0 +1,15 @@
+{
+ "id": "com.bs.capturasilenciosa",
+ "name": "Ảnh chụp màn hình im lặng\nCaptura silenciosa · 静音截屏",
+ "version": "1.0.0-zh1",
+ "author": "BS · 007over汉化",
+ "description": "Penulis: BS · 007over汉化 — Tidak ada bunyi rana saat mengambil tangkapan layar, bahkan di luar mode Senyap; tangkapan layar tetap disimpan seperti biasa. GPL-3.0.",
+ "section": "Sistem",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "Matikan bunyi saat mengambil tangkapan layar, bahkan saat tidak dalam mode Senyap; tidak memengaruhi bunyi kamera. Setelah memasang, logout dari layar utama lalu inject. Jika ingin mengembalikan bunyi, tutup plugin ini, logout, lalu inject lagi."
+  }
+ ],
+ "script": "// Captura silenciosa for jinsb, iOS 27: no sound when you take a screenshot, even out of silent mode. The screenshot is still saved.\n// License: GPL-3.0, https://www.gnu.org/licenses/gpl-3.0.html\n// iOS plays the screenshot sound through +[SSScreenCapturer playScreenshotSound] (ScreenshotServices, in SpringBoard). That method only\n// plays the sound, so skipping it silences the screenshot and changes nothing else. In silent mode iOS is already quiet; this adds the\n// ringer-on case. The camera shutter is a different sound and is not touched.\nconst VERSION = \"1.0.0\";\nlet muted = 0;\nconst ok = hook(\"+SSScreenCapturer\", \"playScreenshotSound\", (self, orig) => { log(\"Captura silenciosa: silenciada\", ++muted); });\nlog(\"Captura silenciosa\", VERSION, ok === false ? \"no puede: iOS no tiene ese método aquí\" : \"ready\");\n"
+}

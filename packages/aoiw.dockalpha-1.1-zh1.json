@@ -1,0 +1,20 @@
+{
+ "id": "aoiw.dockalpha",
+ "name": "Độ trong suốt\nDockAlpha Dock · 透明度",
+ "version": "1.1-zh1",
+ "author": "Aoiw · 007over汉化",
+ "description": "Penulis: Aoiw · 007over汉化 — Slider yang mengatur transparansi dock. (Keluarga latar dock transparan yang sama — pilih 1 dari 8)",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "alpha",
+   "title": "Opasitas dock",
+   "kind": "slider",
+   "default": 50,
+   "min": 0,
+   "max": 100,
+   "step": 5
+  }
+ ],
+ "script": "// DockAlpha by Aoiw\nlet on = true;\nfunction apply() {\n  const a = on ? Number(pref(\"alpha\")) / 100 : 1;\n  for (const clsName of [\"SBFloatingDockPlatterView\", \"SBDockView\"]) {\n    for (const dock of views(clsName)) { whenGone(dock, \"setAlpha:\", 1); dock.setAlpha_(a); }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(state => { on = state; apply(); });\nevery(2, apply);\n"
+}

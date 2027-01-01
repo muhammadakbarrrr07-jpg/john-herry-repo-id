@@ -1,0 +1,25 @@
+{
+ "id": "com.bs.atajosensilencio",
+ "name": "Phím tắt im lặng\nAtajos en silencio · 快捷指令静默",
+ "version": "1.0.0-zh1",
+ "author": "BS · 007over汉化",
+ "description": "Penulis: BS · 007over汉化 — Menyembunyikan banner “Berjalan…” saat otomatisasi Shortcuts berjalan; otomatisasi tetap berjalan normal.",
+ "section": "Gestur",
+ "prefs": [
+  {
+   "key": "what",
+   "title": "Sembunyikan",
+   "kind": "choice",
+   "options": [
+    "Chỉ \"Chạy\"",
+    "Tất cả trong các phím tắt"
+   ],
+   "default": "仅“运行中”"
+  },
+  {
+   "kind": "note",
+   "title": "«Todas» (semua) juga menyembunyikan pemberitahuan yang meminta izin atau respons, serta pemberitahuan yang menampilkan shortcut Anda sendiri: otomatisasi yang bertanya sebelum menjalankan akan selalu menunggu."
+  }
+ ],
+ "script": "// Atajos en silencio for jinsb, iOS 27: no \"Running ...\" banner when an automation of Shortcuts runs. It still runs.\n// License: GPL-3.0, https://www.gnu.org/licenses/gpl-3.0.html\n// The place in iOS is the one of StopShortcutsNotifications by itsjafer and of Triggr by Jond_ie.\nconst VERSION = \"1.0.0\", SHORTCUTS = \"com.apple.shortcuts\", ALL = \"快捷指令中的全部\";\nconst RUNNING = /^\\s*(ejecutando|running|se está ejecutando)(\\s|$|…)/i;\nlet hidden = 0;\nconst text = (content, name) => { try { return String(content.call(name) || \"\"); } catch (e) { return \"\"; } };\nfunction unwanted(request) {\n  if (String(request.sectionIdentifier() || \"\") !== SHORTCUTS) return false;\n  if (pref(\"what\") === ALL) return true;\n  const content = request.content(), found = [\"message\", \"title\", \"subtitle\"].some(name => RUNNING.test(text(content, name)));\n  // What a shortcut says or asks stays. Its kind goes to the log, never its text.\n  if (!found) log(\"Atajos en silencio: shown, kind\", String(request.categoryIdentifier() || \"none\"));\n  return found;\n}\nconst ok = hook(\"NCNotificationDispatcher\", \"postNotificationWithRequest:\", (self, orig, request) => {\n  let skip = false;\n  try { skip = !!request && unwanted(request); } catch (e) { log(\"Atajos en silencio:\", String(e)); }      // in doubt iOS shows it\n  if (!skip) return orig();\n  log(\"Atajos en silencio: hidden\", ++hidden);\n});\nlog(\"Atajos en silencio\", VERSION, ok === false ? \"can't work: iOS has no such method\" : \"ready\");\n"
+}

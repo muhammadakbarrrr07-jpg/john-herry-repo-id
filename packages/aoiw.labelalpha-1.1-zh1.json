@@ -1,0 +1,20 @@
+{
+ "id": "aoiw.labelalpha",
+ "name": "Độ mờ nhãn icon\nLabelAlpha · 图标标签透明度",
+ "version": "1.1-zh1",
+ "author": "Aoiw · 007over汉化",
+ "description": "Penulis: Aoiw · 007over汉化 — Gunakan slider untuk menyesuaikan transparansi label ikon aplikasi. (Pilih 1 dari 5 opsi \"Visibilitas Nama Ikon\" serupa; jangan aktifkan bersamaan)",
+ "section": "Layar Utama",
+ "prefs": [
+  {
+   "key": "alpha",
+   "title": "Opasitas label",
+   "kind": "slider",
+   "default": 50,
+   "min": 0,
+   "max": 100,
+   "step": 5
+  }
+ ],
+ "script": "// LabelAlpha by Aoiw\nlet on = true;\nhook(\"SBIconView\", \"setIconLabelAlpha:\", (self, orig, alpha) => {\n  orig(on ? alpha * Number(pref(\"alpha\")) / 100 : alpha);\n});\nonSwitch(state => { on = state; log(\"LabelAlpha\", on ? \"on\" : \"off\"); });\n"
+}
