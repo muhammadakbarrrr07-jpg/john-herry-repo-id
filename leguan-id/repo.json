@@ -5,24 +5,24 @@
   {
    "id": "com.leguan.jinsb.edgemusic",
    "name": "Pemutar Musik Tepi Layar · EdgeMusic",
-   "version": "1.2.0",
+   "version": "1.4.0",
    "author": "樂樂觀",
-   "description": "v1.2.0: cover album kini dimuat dengan tiga cara cadangan (MRNowPlaying / SBMediaController / cover HD dari QQ Music & NetEase), dan kotak lirik jadi tampilan multi-baris dengan baris aktif tersorot di tengah (bawaan 5 baris, bisa diganti 3/5/7 baris di pengaturan).",
+   "description": "v1.4.0: sumber lirik & cover Kugou resmi ditambahkan! Pencarian paralel di 3 platform QQ Music / NetEase / Kugou (maksimal 8 kandidat terbaik), bisa pilih sumber yang didahulukan (QQ dulu / NetEase dulu / Kugou dulu) dan pilih kandidat manual yang akan diingat.",
    "section": "08 Efisiensi & Gestur",
    "only": "bar",
-   "file": "packages/com.leguan.jinsb.edgemusic-1.2.0.json",
-   "sha256": "41e5355a1f03590bdba0b11e016be4974cd8d9b0e99e6ba1f8debec6838cab61"
+   "file": "packages/com.leguan.jinsb.edgemusic-1.4.0.json",
+   "sha256": "7f0d6423346a943b9b36bf447d6b73a232ef12a573fd2399580812862743fe40"
   },
   {
    "id": "com.leguan.jinsb.edgequickpanel",
    "name": "Panel Efisiensi Tepi Layar · EdgeQuickPanel",
-   "version": "1.2.0",
+   "version": "1.5.0",
    "author": "樂樂觀",
-   "description": "v1.2.0: sekarang bisa membuka app berdasarkan nama (mis. tulis \"WhatsApp\" atau app:QQ) dengan ikon app aslinya, plus baris \"App Terakhir Dipakai\" berikon asli di bagian bawah. Tetap ada layout DIY, sorotan status langsung, 26+ fungsi, dan shortcut:NamaPintasan.",
+   "description": "v1.5.0: semuanya ada! Gestur ketuk dua kali / tekan lama pada tombol tepi (kunci layar/screenshot/senter/bersihkan app/pusat kontrol), tombol otomatis sembunyi di app tertentu, posisi panel (nempel tombol/tengah/bawah satu tangan) & kecepatan animasi, persentase slider langsung, dan tombol reset layout sekali ketuk — semuanya dengan sakelar sendiri! Semua fitur v1.4.0 tetap ada, kini Bahasa Indonesia / English / Mandarin.",
    "section": "08 Efisiensi & Gestur",
    "only": "bar",
-   "file": "packages/com.leguan.jinsb.edgequickpanel-1.2.0.json",
-   "sha256": "dd38745d1277ecc1a9075f6863f9cfc17562aa5bc6c711646bd1754b4f19d322"
+   "file": "packages/com.leguan.jinsb.edgequickpanel-1.5.0.json",
+   "sha256": "4c34aa2440168dcc343ac02356bdd3ea06cd4fb6ab4b670f17a2f96bb09ef672"
   },
   {
    "id": "com.leguan.jinsb.notifshield",
